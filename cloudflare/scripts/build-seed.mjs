@@ -42,7 +42,7 @@ export function parseCsv(text) {
 const sql = (v) => (v === null ? 'NULL' : typeof v === 'number' ? String(v) : `'${v.replaceAll("'", "''")}'`)
 const text = (v) => (v ? v : null)
 
-export function buildSeed({ cities, ranges, observations = [], reports = [], isSample }) {
+export function buildSeed({ cities, ranges, observations = [], reports = [], peaks = [], notices = [], isSample }) {
   // A city can be given by code or by name.
   const codes = new Map(cities.flatMap((c) => [[c.code, c.code], [c.name, c.code]]))
   const problems = []
@@ -101,6 +101,12 @@ export function buildSeed({ cities, ranges, observations = [], reports = [], isS
     traveller_reports: check('traveller_reports', reports, (r, c) => [
       c.day('posted_on'), c.need('platform'), c.url('url', true), c.oneOf('mode', MODES), c.city('origin'), c.city('destination'),
       c.oneOf('sentiment', ['positive', 'neutral', 'negative'], true), text(r.topic), c.need('summary')]),
+    fare_peaks: check('festive_peaks', peaks, (r, c) => {
+      const low = c.int('low_ngn', true), high = c.int('high_ngn', true)
+      if (low > high) c.fail('low_ngn is above high_ngn')
+      return [c.city('origin', true), c.city('destination', true), c.oneOf('mode', MODES, true), low, high, c.day('as_of')]
+    }),
+    notices: check('notices', notices, (r, c) => [c.oneOf('mode', MODES, true), c.day('until'), c.need('text')]),
   }
   if (problems.length) throw new Error(`The data files have problems:\n  ${problems.join('\n  ')}`)
 
@@ -109,13 +115,14 @@ export function buildSeed({ cities, ranges, observations = [], reports = [], isS
     fare_ranges: 'origin, destination, mode, low_ngn, typical_ngn, high_ngn, duration_min, confidence, as_of, basis, is_sample, low_until, low_after_ngn',
     fare_observations: 'origin, destination, mode, operator, service_class, price_low_ngn, price_high_ngn, observed_on, source_type, source_name, source_url, note, season',
     traveller_reports: 'posted_on, platform, url, mode, origin, destination, sentiment, topic, summary',
+    fare_peaks: 'origin, destination, mode, low_ngn, high_ngn, as_of',
+    notices: 'mode, until, text',
   }
   const insert = (table, tail) => values[table].map((v) => `INSERT INTO ${table} (${columns[table]}) VALUES (${v.map(sql).join(', ')}) ${tail};`)
   return [
     ...insert('cities', 'ON CONFLICT (code) DO UPDATE SET name = excluded.name, has_airport = excluded.has_airport, airport_ground_min = excluded.airport_ground_min, overseas = excluded.overseas'),
-    // Ranges are the current picture, so they are replaced. Observations and reports only accumulate.
-    'DELETE FROM fare_ranges;',
-    ...insert('fare_ranges', ''),
+    // These are the current picture, so they are replaced. Observations and reports only accumulate.
+    ...['fare_ranges', 'fare_peaks', 'notices'].flatMap((t) => [`DELETE FROM ${t};`, ...insert(t, '')]),
     ...insert('fare_observations', 'ON CONFLICT DO NOTHING'),
     ...insert('traveller_reports', 'ON CONFLICT DO NOTHING'),
   ].join('\n') + '\n'
@@ -130,6 +137,8 @@ export function loadData(root) {
     ranges: isSample ? read('sample/fare_ranges.csv') : real,
     observations: read('real/fare_observations.csv'),
     reports: read('real/traveller_reports.csv'),
+    peaks: isSample ? [] : read('real/festive_peaks.csv'),
+    notices: isSample ? [] : read('real/notices.csv'),
     isSample,
   }
 }

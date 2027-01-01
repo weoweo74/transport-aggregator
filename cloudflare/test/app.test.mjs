@@ -12,7 +12,7 @@ const range = (o) => ({ origin: 'LOS', destination: 'IBA', mode: 'train', low_ng
 // Real SQLite behind the small part of the D1 interface the Worker uses.
 function database(seed) {
   const db = new DatabaseSync(':memory:')
-  db.exec(readFileSync(here('migrations/0001_schema.sql'), 'utf8'))
+  for (const m of ['0001_schema', '0002_holiday_prices']) db.exec(readFileSync(here(`migrations/${m}.sql`), 'utf8'))
   for (const s of [seed].flat()) db.exec(s)
   const prepare = (sql, args = []) => ({ bind: (...a) => prepare(sql, a), all: () => ({ results: db.prepare(sql).all(...args) }) })
   return { prepare, batch: async (list) => list.map((s) => s.all()) }
@@ -94,4 +94,18 @@ test('a suspended service says why, and a city can be given by name', async () =
   assert.equal(mode(await (await call(db, '/api/route?from=LOS&to=IBA')).json(), 'train').reason, 'Suspended.')
   assert.equal(mode(await (await call(db, '/api/route?from=LOS&to=LON')).json(), 'air').available, true)
   assert.equal((await (await call(db, '/api/route?from=LOS&to=LON')).json()).options.length, 1)
+})
+
+test('holiday prices show beside the range until the notice ends, for that direction only', async (t) => {
+  const db = database(buildSeed({ cities, ranges: [range({ mode: 'road' })], notices: [{ mode: 'road', until: '2027-01-15', text: 'Holiday fares.' }],
+    peaks: [{ origin: 'LOS', destination: 'IBA', mode: 'road', low_ngn: '300', high_ngn: '400', as_of: '2027-01-01' }] }))
+  const at = async (iso, path) => {
+    t.mock.timers.enable({ apis: ['Date'], now: new Date(iso) })
+    const o = mode(await (await call(db, path)).json(), 'road')
+    t.mock.timers.reset()
+    return o.holiday
+  }
+  assert.deepEqual(await at('2027-01-15T12:00:00Z', '/api/route?from=LOS&to=IBA'), { text: 'Holiday fares.', low_ngn: 300, high_ngn: 400 })
+  assert.equal((await at('2027-01-15T12:00:00Z', '/api/route?from=IBA&to=LOS')).low_ngn, null)
+  assert.equal(await at('2027-01-16T12:00:00Z', '/api/route?from=LOS&to=IBA'), null)
 })
