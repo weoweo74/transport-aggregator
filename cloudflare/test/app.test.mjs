@@ -75,3 +75,23 @@ test('bad data is rejected with every problem listed', () => {
   assert.throws(() => buildSeed({ cities, ranges: [], reports: [{ url: 'javascript:alert(1)', posted_on: '2027-01-01', platform: 'x', sentiment: 'neutral', summary: 's' }] }), /not a web address/)
   assert.deepEqual(parseCsv('a,b\n"x, ""y""","1\n2"\n'), [{ a: 'x, "y"', b: '1\n2' }])
 })
+
+test('a discount applies until its last day, then the full price takes over', async (t) => {
+  const db = database(buildSeed({ cities, ranges: [range({ typical_ngn: '150', low_until: '2027-01-18', low_after_ngn: '150' })] }))
+  const at = async (iso) => {
+    t.mock.timers.enable({ apis: ['Date'], now: new Date(iso) })
+    const o = mode(await (await call(db, '/api/route?from=LOS&to=IBA')).json(), 'train')
+    const list = (await (await call(db, '/api/routes')).json()).fares[0].low_ngn
+    t.mock.timers.reset()
+    return [o.low_ngn, o.typical_ngn, o.discount?.until ?? null, list]
+  }
+  assert.deepEqual(await at('2027-01-18T22:30:00Z'), [100, null, '2027-01-18', 100])
+  assert.deepEqual(await at('2027-01-18T23:30:00Z'), [150, 150, null, 150]) // already the 19th in Nigeria
+})
+
+test('a suspended service says why, and a city can be given by name', async () => {
+  const db = database(buildSeed({ cities, ranges: [range({ low_ngn: '', high_ngn: '', basis: 'Suspended.' }), range({ destination: 'London', mode: 'air' })] }))
+  assert.equal(mode(await (await call(db, '/api/route?from=LOS&to=IBA')).json(), 'train').reason, 'Suspended.')
+  assert.equal(mode(await (await call(db, '/api/route?from=LOS&to=LON')).json(), 'air').available, true)
+  assert.equal((await (await call(db, '/api/route?from=LOS&to=LON')).json()).options.length, 1)
+})

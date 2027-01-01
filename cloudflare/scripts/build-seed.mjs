@@ -43,7 +43,8 @@ const sql = (v) => (v === null ? 'NULL' : typeof v === 'number' ? String(v) : `'
 const text = (v) => (v ? v : null)
 
 export function buildSeed({ cities, ranges, observations = [], reports = [], isSample }) {
-  const codes = new Set(cities.map((c) => c.code))
+  // A city can be given by code or by name.
+  const codes = new Map(cities.flatMap((c) => [[c.code, c.code], [c.name, c.code]]))
   const problems = []
   const check = (label, rows, fn) => rows.map((r, i) => {
     const fail = (msg) => problems.push(`${label} row ${i + 1}: ${msg}`)
@@ -58,7 +59,7 @@ export function buildSeed({ cities, ranges, observations = [], reports = [], isS
       city: (k, required) => {
         if (!r[k]) { if (required) fail(`${k} is missing`); return null }
         if (!codes.has(r[k])) fail(`${k} "${r[k]}" is not in cities.csv`)
-        return r[k]
+        return codes.get(r[k]) ?? null
       },
       day: (k) => { if (!/^\d{4}-\d{2}-\d{2}$/.test(r[k] ?? '')) fail(`${k} "${r[k]}" is not YYYY-MM-DD`); return r[k] },
       oneOf: (k, list, required) => {
@@ -77,20 +78,25 @@ export function buildSeed({ cities, ranges, observations = [], reports = [], isS
   })
 
   const values = {
-    cities: cities.map((c) => [c.code, c.name, Number(c.has_airport), Number(c.airport_ground_min)]),
+    cities: cities.map((c) => [c.code, c.name, Number(c.has_airport), Number(c.airport_ground_min), Number(c.overseas)]),
     fare_ranges: check('fare_ranges', ranges, (r, c) => {
-      const low = c.int('low_ngn', true), typical = c.int('typical_ngn'), high = c.int('high_ngn', true)
+      const low = c.int('low_ngn'), typical = c.int('typical_ngn'), high = c.int('high_ngn'), after = c.int('low_after_ngn')
+      if ((low === null) !== (high === null)) c.fail('low_ngn and high_ngn must both be filled, or both blank for a suspended service')
+      if (low === null && !r.basis) c.fail('a suspended service needs a basis that says why')
+      if (Boolean(r.low_until) !== (after !== null)) c.fail('low_until and low_after_ngn go together')
+      if (after !== null && (after < low || after > high)) c.fail('low_after_ngn is outside the range')
       if (low > high) c.fail('low_ngn is above high_ngn')
       if (typical !== null && (typical < low || typical > high)) c.fail('typical_ngn is outside the range')
       return [c.city('origin', true), c.city('destination', true), c.oneOf('mode', MODES, true), low, typical, high,
-        c.int('duration_min'), c.oneOf('confidence', ['high', 'medium', 'low']), c.day('as_of'), text(r.basis), isSample ? 1 : 0]
+        c.int('duration_min'), c.oneOf('confidence', ['high', 'medium', 'low']), c.day('as_of'), text(r.basis), isSample ? 1 : 0,
+        r.low_until ? c.day('low_until') : null, after]
     }),
     fare_observations: check('fare_observations', observations, (r, c) => {
       const low = c.int('price_low_ngn', true), high = c.int('price_high_ngn') ?? low
       if (low > high) c.fail('price_low_ngn is above price_high_ngn')
       return [c.city('origin', true), c.city('destination', true), c.oneOf('mode', MODES, true), r.operator ?? '', r.service_class ?? '',
-        low, high, c.day('observed_on'), c.oneOf('source_type', ['operator', 'official', 'news', 'social'], true),
-        c.need('source_name'), c.url('source_url'), text(r.note)]
+        low, high, c.day('observed_on'), c.oneOf('source_type', ['operator', 'official', 'listing', 'news', 'social'], true),
+        c.need('source_name'), c.url('source_url'), r.note ?? '', r.season ?? '']
     }),
     traveller_reports: check('traveller_reports', reports, (r, c) => [
       c.day('posted_on'), c.need('platform'), c.url('url', true), c.oneOf('mode', MODES), c.city('origin'), c.city('destination'),
@@ -99,14 +105,14 @@ export function buildSeed({ cities, ranges, observations = [], reports = [], isS
   if (problems.length) throw new Error(`The data files have problems:\n  ${problems.join('\n  ')}`)
 
   const columns = {
-    cities: 'code, name, has_airport, airport_ground_min',
-    fare_ranges: 'origin, destination, mode, low_ngn, typical_ngn, high_ngn, duration_min, confidence, as_of, basis, is_sample',
-    fare_observations: 'origin, destination, mode, operator, service_class, price_low_ngn, price_high_ngn, observed_on, source_type, source_name, source_url, note',
+    cities: 'code, name, has_airport, airport_ground_min, overseas',
+    fare_ranges: 'origin, destination, mode, low_ngn, typical_ngn, high_ngn, duration_min, confidence, as_of, basis, is_sample, low_until, low_after_ngn',
+    fare_observations: 'origin, destination, mode, operator, service_class, price_low_ngn, price_high_ngn, observed_on, source_type, source_name, source_url, note, season',
     traveller_reports: 'posted_on, platform, url, mode, origin, destination, sentiment, topic, summary',
   }
   const insert = (table, tail) => values[table].map((v) => `INSERT INTO ${table} (${columns[table]}) VALUES (${v.map(sql).join(', ')}) ${tail};`)
   return [
-    ...insert('cities', 'ON CONFLICT (code) DO UPDATE SET name = excluded.name, has_airport = excluded.has_airport, airport_ground_min = excluded.airport_ground_min'),
+    ...insert('cities', 'ON CONFLICT (code) DO UPDATE SET name = excluded.name, has_airport = excluded.has_airport, airport_ground_min = excluded.airport_ground_min, overseas = excluded.overseas'),
     // Ranges are the current picture, so they are replaced. Observations and reports only accumulate.
     'DELETE FROM fare_ranges;',
     ...insert('fare_ranges', ''),

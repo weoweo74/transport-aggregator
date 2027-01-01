@@ -59,6 +59,7 @@ section, .block { margin-top: 2.5rem; }
 .list li { padding-block: .8rem; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
 .list strong { font-weight: 700; }
 .meta { display: block; font-size: .9rem; color: var(--soft); }
+summary { cursor: pointer; font-weight: 600; padding-block: .8rem; border-top: 1px solid var(--line); }
 .routes { list-style: none; padding: 0; margin-top: .75rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); column-gap: 2rem; }
 .routes a { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; padding-block: .75rem; border-top: 1px solid var(--line); text-decoration: none; font-weight: 600; }
 .routes a:hover span:first-child { text-decoration: underline; }

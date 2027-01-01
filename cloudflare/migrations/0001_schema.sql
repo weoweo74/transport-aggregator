@@ -6,7 +6,8 @@ CREATE TABLE cities (
   code               TEXT PRIMARY KEY,           -- IATA code, or an internal one where there is no airport
   name               TEXT NOT NULL,
   has_airport        INTEGER NOT NULL CHECK (has_airport IN (0, 1)),
-  airport_ground_min INTEGER NOT NULL DEFAULT 0  -- minutes a flyer spends on the ground at this end
+  airport_ground_min INTEGER NOT NULL DEFAULT 0, -- minutes a flyer spends on the ground at this end
+  overseas           INTEGER NOT NULL DEFAULT 0  -- 1 = air only, so road and train are not offered
 );
 
 -- The price range the site shows: one row per route, direction and mode.
@@ -14,9 +15,11 @@ CREATE TABLE fare_ranges (
   origin       TEXT NOT NULL REFERENCES cities (code),
   destination  TEXT NOT NULL REFERENCES cities (code),
   mode         TEXT NOT NULL CHECK (mode IN ('road', 'train', 'air')),
-  low_ngn      INTEGER NOT NULL CHECK (low_ngn > 0),
+  low_ngn      INTEGER CHECK (low_ngn > 0),      -- low and high both NULL = service suspended, basis says why
   typical_ngn  INTEGER,
-  high_ngn     INTEGER NOT NULL,
+  high_ngn     INTEGER,
+  low_until     TEXT,                            -- last day of a discount that low_ngn depends on
+  low_after_ngn INTEGER,                         -- the lowest price once that discount ends
   duration_min INTEGER CHECK (duration_min > 0),
   confidence   TEXT CHECK (confidence IN ('high', 'medium', 'low')),
   as_of        TEXT NOT NULL,
@@ -24,6 +27,8 @@ CREATE TABLE fare_ranges (
   is_sample    INTEGER NOT NULL DEFAULT 0 CHECK (is_sample IN (0, 1)),
   PRIMARY KEY (origin, destination, mode),
   CHECK (origin <> destination),
+  CHECK ((low_ngn IS NULL) = (high_ngn IS NULL)),
+  CHECK ((low_until IS NULL) = (low_after_ngn IS NULL)),
   CHECK (high_ngn >= low_ngn),
   CHECK (typical_ngn IS NULL OR typical_ngn BETWEEN low_ngn AND high_ngn)
 );
@@ -39,13 +44,14 @@ CREATE TABLE fare_observations (
   price_low_ngn  INTEGER NOT NULL CHECK (price_low_ngn > 0),
   price_high_ngn INTEGER NOT NULL,
   observed_on    TEXT NOT NULL,
-  source_type    TEXT NOT NULL CHECK (source_type IN ('operator', 'official', 'news', 'social')),
+  source_type    TEXT NOT NULL CHECK (source_type IN ('operator', 'official', 'listing', 'news', 'social')),
   source_name    TEXT NOT NULL,
   source_url     TEXT NOT NULL DEFAULT '',
-  note           TEXT,
+  note           TEXT NOT NULL DEFAULT '',
+  season         TEXT NOT NULL DEFAULT '',      -- 'festive' = Christmas-period price, left out of the ranges
   CHECK (price_high_ngn >= price_low_ngn),
   -- Loading the same file twice must not create duplicates.
-  UNIQUE (origin, destination, mode, operator, service_class, observed_on, source_url, price_low_ngn)
+  UNIQUE (origin, destination, mode, operator, service_class, observed_on, source_url, price_low_ngn, note)
 );
 
 -- What travellers and the press are saying. Paraphrased, never with usernames.

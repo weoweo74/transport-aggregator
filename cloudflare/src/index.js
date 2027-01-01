@@ -23,12 +23,15 @@ export default {
   },
 }
 
+const lagosToday = () => new Date(Date.now() + 3600e3).toISOString().slice(0, 10) // Nigeria is always UTC+1
+
 async function listRoutes(db) {
   const [cities, fares] = await db.batch([
     db.prepare('SELECT code, name FROM cities ORDER BY name'),
-    db.prepare('SELECT origin, destination, mode, low_ngn, high_ngn, as_of, is_sample FROM fare_ranges ORDER BY origin, destination, low_ngn'),
+    db.prepare('SELECT origin, destination, mode, low_ngn, low_until, low_after_ngn, as_of, is_sample FROM fare_ranges ORDER BY origin, destination, low_ngn'),
   ])
-  return { cities: cities.results, fares: fares.results }
+  const today = lagosToday()
+  return { cities: cities.results, fares: fares.results.map(({ low_until, low_after_ngn, ...f }) => ({ ...f, low_ngn: low_until && today > low_until ? low_after_ngn : f.low_ngn })) }
 }
 
 async function oneRoute(db, params) {
@@ -40,17 +43,20 @@ async function oneRoute(db, params) {
   const [cities, ranges, observations, reports] = await db.batch([
     db.prepare('SELECT * FROM cities WHERE code IN (?1, ?2)').bind(from, to),
     db.prepare(`SELECT * FROM fare_ranges WHERE ${pair}`).bind(from, to),
-    db.prepare(`SELECT * FROM fare_observations WHERE ${pair} ORDER BY observed_on DESC, id LIMIT 40`).bind(from, to),
-    // Reports about this route first, then general ones about modes that serve it.
+    db.prepare(`SELECT * FROM fare_observations WHERE ${pair} ORDER BY observed_on DESC, id LIMIT 60`).bind(from, to),
+    // Reports about this route first, then those about one of its cities, then general
+    // ones. A report naming any other city is left out, as is a mode the route lacks.
     db.prepare(`SELECT * FROM traveller_reports
-                WHERE ${pair}
-                   OR (origin IS NULL AND destination IS NULL AND (mode IS NULL OR mode IN (SELECT mode FROM fare_ranges WHERE ${pair})))
-                ORDER BY origin IS NULL, posted_on DESC, id LIMIT 12`).bind(from, to),
+                WHERE COALESCE(origin, ?1) IN (?1, ?2) AND COALESCE(destination, ?2) IN (?1, ?2)
+                  AND (mode IS NULL OR mode IN (SELECT mode FROM fare_ranges WHERE ${pair}))
+                ORDER BY (origin IS NULL) + (destination IS NULL), posted_on DESC, id LIMIT 8`).bind(from, to),
   ])
+  const today = lagosToday()
   const city = Object.fromEntries(cities.results.map((c) => [c.code, c]))
   if (!city[from] || !city[to]) return json({ error: 'We do not cover one of those cities.' }, 404)
 
-  const options = MODES.map((mode) => {
+  const modes = city[from].overseas || city[to].overseas ? ['air'] : MODES
+  const options = modes.map((mode) => {
     const rows = ranges.results.filter((r) => r.mode === mode)
     // Prefer a price for this direction. Otherwise use the return direction and say so.
     const exact = rows.find((r) => r.origin === from)
@@ -59,12 +65,17 @@ async function oneRoute(db, params) {
       const noAirport = mode === 'air' ? [city[from], city[to]].find((c) => !c.has_airport) : null
       return { mode, available: false, reason: noAirport ? `${noAirport.name} has no airport.` : `We have no ${mode} price for this route yet.` }
     }
+    if (r.low_ngn === null) return { mode, available: false, reason: r.basis }
+    // While a discount runs, the usual full price would mislead, so it is left out.
+    const discounted = r.low_until !== null && today <= r.low_until
     const ground = mode === 'air' ? city[from].airport_ground_min + city[to].airport_ground_min : 0
     return {
       mode, available: true,
-      low_ngn: r.low_ngn, typical_ngn: r.typical_ngn, high_ngn: r.high_ngn,
+      low_ngn: r.low_until && !discounted ? r.low_after_ngn : r.low_ngn,
+      typical_ngn: discounted ? null : r.typical_ngn, high_ngn: r.high_ngn,
       duration_min: r.duration_min,
       total_min: r.duration_min === null ? null : r.duration_min + ground,
+      discount: discounted ? { until: r.low_until, then_ngn: r.low_after_ngn } : null,
       confidence: r.confidence, as_of: r.as_of, basis: r.basis,
       is_sample: r.is_sample === 1, other_direction: !exact,
     }

@@ -1,5 +1,6 @@
 const $ = (id) => document.getElementById(id)
 const naira = (n) => `₦${Number(n).toLocaleString('en-NG')}`
+const TOP = 11 // other routes shown before the person asks for all
 const day = (iso) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-NG', { day: 'numeric', month: 'long', year: 'numeric' })
 const MODE = {
   road: { name: 'Road', time: (o) => `About ${hours(o.total_min)} on the road`, icon: 'M5 17V6.5C5 5 6 4 7.500 4h9C18 4 19 5 19 6.500V17zM5 12h14M7.500 17v2.500M16.500 17v2.500M8 14.500h1M15 14.500h1' },
@@ -58,7 +59,7 @@ function fromPath() {
 }
 
 function summary(route, open) {
-  if (open.length < 2) return open.length ? `We only have ${MODE[open[0].mode].name.toLowerCase()} prices for this route so far.` : ''
+  if (open.length < 2) return open.length ? `We only have ${MODE[open[0].mode].name.toLowerCase()} prices for this route so far.` : 'No prices for this route right now.'
   const cheap = open.reduce((a, b) => (b.low_ngn < a.low_ngn ? b : a))
   const timed = open.filter((o) => o.total_min)
   const text = `${MODE[cheap.mode].name} is cheapest, from ${naira(cheap.low_ngn)}.`
@@ -74,7 +75,9 @@ function modeRow(route, o, max) {
   const pct = (n) => `${(n / max) * 100}%`
   const range = o.low_ngn === o.high_ngn ? naira(o.low_ngn) : `${naira(o.low_ngn)} to ${naira(o.high_ngn)}`
   const notes = [
-    o.typical_ngn ? `Usually around ${naira(o.typical_ngn)}.` : null,
+    o.discount ? `The lowest price is a discount that ends on ${day(o.discount.until)}. After that it is ${naira(o.discount.then_ngn)}.` : null,
+    o.typical_ngn ? `${o.mode === 'air' ? 'The cheapest seat is usually around' : 'Usually around'} ${naira(o.typical_ngn)}.` : null,
+    o.mode === 'air' ? 'These are the cheapest seats found, so booking late can cost more.' : null,
     o.other_direction ? `Based on ${route.to.name} to ${route.from.name} prices.` : null,
     o.confidence === 'low' ? 'We found few sources for this one, so treat it as a rough guide.' : null,
   ].filter(Boolean).join(' ')
@@ -88,6 +91,15 @@ function modeRow(route, o, max) {
     o.basis ? el('p', { class: 'detail' }, `${o.basis} Last checked ${day(o.as_of)}.`) : null))
 }
 
+function priceRow(o) {
+  const note = [o.season === 'festive' ? 'Christmas-period price, not counted in the range' : null, o.note].filter(Boolean).join('. ')
+  return el('li', {},
+    el('strong', {}, o.price_low_ngn === o.price_high_ngn ? naira(o.price_low_ngn) : `${naira(o.price_low_ngn)} to ${naira(o.price_high_ngn)}`),
+    ` ${[MODE[o.mode].name, o.operator, o.service_class].filter(Boolean).join(', ')}`,
+    note ? el('span', { class: 'meta' }, `${note}.`) : null,
+    el('span', { class: 'meta' }, `${cityName(o.origin)} to ${cityName(o.destination)}. `, link(o.source_url, o.source_name), `, ${day(o.observed_on)}`))
+}
+
 function render(route) {
   const open = route.options.filter((o) => o.available)
   const max = Math.max(...open.map((o) => o.high_ngn), 1)
@@ -99,28 +111,34 @@ function render(route) {
     el('p', { class: 'lead' }, summary(route, open)),
     route.saved ? el('p', { class: 'lead' }, 'You are offline. These are the prices saved on this device.') : null,
     el('ul', { class: 'modes' }, ...route.options.map((o) => modeRow(route, o, max))),
-    open.length ? el('p', { class: 'scale' }, `Each bar runs from ₦0 to ${naira(max)}. The black mark is the usual price.`) : null,
+    open.length ? el('p', { class: 'scale' }, `Each bar runs from ₦0 to ${naira(max)}.${open.some((o) => o.typical_ngn) ? ' The black mark is the usual price.' : ''}`) : null,
   ]
   if (route.reports.length) parts.push(el('div', { class: 'block' }, el('h2', {}, 'What travellers are saying'),
     el('ul', { class: 'list' }, ...route.reports.map((r) => el('li', {}, r.summary,
       el('span', { class: 'meta' }, [r.mode && MODE[r.mode].name, r.topic].filter(Boolean).join(', '), r.mode || r.topic ? '. ' : '', link(r.url, r.platform), `, ${day(r.posted_on)}`))))))
-  if (route.observations.length) parts.push(el('div', { class: 'block' }, el('h2', {}, 'Where these prices come from'),
-    el('ul', { class: 'list' }, ...route.observations.map((o) => el('li', {},
-      el('strong', {}, o.price_low_ngn === o.price_high_ngn ? naira(o.price_low_ngn) : `${naira(o.price_low_ngn)} to ${naira(o.price_high_ngn)}`),
-      ` ${[o.operator || MODE[o.mode].name, o.service_class].filter(Boolean).join(', ')}`,
-      el('span', { class: 'meta' }, `${cityName(o.origin)} to ${cityName(o.destination)}. `, link(o.source_url, o.source_name), `, ${day(o.observed_on)}`))))))
+  if (route.observations.length) {
+    const rows = route.observations.map((o) => priceRow(o))
+    const block = el('div', { class: 'block' }, el('h2', {}, 'Where these prices come from'), el('ul', { class: 'list' }, ...rows.slice(0, 5)))
+    if (rows.length > 5) block.append(el('details', {}, el('summary', {}, `Show ${rows.length - 5} more`), el('ul', { class: 'list' }, ...rows.slice(5))))
+    parts.push(block)
+  }
   $('main').replaceChildren(...parts.filter(Boolean))
 }
 
 function renderRoutes(from, to) {
   const best = new Map()
+  const near = (f) => (f.origin === from || f.destination === from) * 2 + (f.origin === to || f.destination === to) // routes touching these cities first
   for (const f of data.fares) {
     const key = [f.origin, f.destination].sort().join()
     if (key === [from, to].sort().join()) continue
-    if (!best.has(key) || f.low_ngn < best.get(key).low_ngn) best.set(key, f)
+    if (f.low_ngn === null) { if (!best.has(key)) best.set(key, f); continue }
+    if (!best.has(key) || best.get(key).low_ngn === null || f.low_ngn < best.get(key).low_ngn) best.set(key, f)
   }
-  $('routes').replaceChildren(...[...best.values()].map((f) => el('li', {}, el('a', { href: pathFor(f.origin, f.destination) },
-    el('span', {}, `${cityName(f.origin)} to ${cityName(f.destination)}`), el('span', {}, `from ${naira(f.low_ngn)}`)))))
+  const links = [...best.values()].sort((a, b) => near(b) - near(a)).map((f) => el('li', {}, el('a', { href: pathFor(f.origin, f.destination) },
+    el('span', {}, `${cityName(f.origin)} to ${cityName(f.destination)}`), el('span', {}, f.low_ngn === null ? 'not running' : `from ${naira(f.low_ngn)}`))))
+  $('routes').replaceChildren(...links.slice(0, TOP))
+  $('more-routes').replaceChildren(...links.slice(TOP))
+  $('more').hidden = links.length <= TOP
   $('others').hidden = best.size === 0
 }
 
@@ -155,7 +173,7 @@ $('from').addEventListener('change', () => show($('from').value, $('to').value, 
 $('to').addEventListener('change', () => show($('from').value, $('to').value, true))
 $('swap').addEventListener('click', () => data?.fares.length && show($('to').value, $('from').value, true))
 $('search').addEventListener('submit', (e) => e.preventDefault())
-$('routes').addEventListener('click', (e) => {
+$('others').addEventListener('click', (e) => {
   const a = e.target.closest('a')
   if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return
   e.preventDefault()

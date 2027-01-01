@@ -21,13 +21,17 @@ one row, every sample price is dropped.
 
 | File in `data/real/` | Columns |
 |---|---|
-| `fare_ranges.csv` | origin, destination, mode, low_ngn, typical_ngn, high_ngn, duration_min, confidence, as_of, basis |
-| `fare_observations.csv` | origin, destination, mode, operator, service_class, price_low_ngn, price_high_ngn, observed_on, source_type, source_name, source_url, note |
+| `fare_ranges.csv` | origin, destination, mode, low_ngn, typical_ngn, high_ngn, duration_min, confidence, as_of, basis, low_until, low_after_ngn |
+| `fare_observations.csv` | origin, destination, mode, operator, service_class, price_low_ngn, price_high_ngn, observed_on, source_type, source_name, source_url, note, season |
 | `traveller_reports.csv` | posted_on, platform, url, mode, origin, destination, sentiment, topic, summary |
 
+A range with blank low and high means the service is suspended, and `basis` says why.
+`low_until` and `low_after_ngn` describe a discount: after that date the site switches
+to the second price by itself. `season` is `festive` for Christmas-period prices.
+
 City codes are in `data/cities.csv`. The airport ground times there come from the
-original project for Lagos, Abuja and Port Harcourt. The other cities use the same
-90 minutes as Abuja, which is an assumption.
+original project for Lagos, Abuja and Port Harcourt. London uses its Heathrow figure.
+The other cities use the same 90 minutes as Abuja, which is an assumption.
 
 Ranges are replaced on each load. Observations and reports accumulate, so a daily
 refresh can build up price history.
