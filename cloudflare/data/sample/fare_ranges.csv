@@ -1,0 +1,6 @@
+origin,destination,mode,low_ngn,typical_ngn,high_ngn,duration_min,confidence,as_of,basis
+LOS,ABV,road,30000,38000,46000,720,,2027-01-01,Made-up sample built from the base fare in the original project's price simulator.
+LOS,ABV,air,116000,145000,174000,75,,2027-01-01,Made-up sample built from the base fare in the original project's price simulator.
+LOS,PHC,road,24000,30000,36000,600,,2027-01-01,Made-up sample built from the base fare in the original project's price simulator.
+LOS,PHC,air,132000,165000,198000,65,,2027-01-01,Made-up sample built from the base fare in the original project's price simulator.
+LOS,ONI,road,17600,22000,26400,480,,2027-01-01,Made-up sample built from the base fare in the original project's price simulator.
