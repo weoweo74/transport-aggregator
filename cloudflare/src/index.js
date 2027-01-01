@@ -1,6 +1,7 @@
-// The API behind the website. Two read-only endpoints:
+// The API behind the website. Three read-only endpoints:
 //   GET /api/routes                    cities and every route that has a price
 //   GET /api/route?from=LOS&to=ABV     one route: ranges, evidence, traveller reports
+//   GET /api/updates                   what is going on: warnings, discounts, suspensions, reports
 const MODES = ['road', 'train', 'air']
 
 const json = (body, status = 200) => Response.json(body, {
@@ -15,6 +16,7 @@ export default {
     try {
       if (url.pathname === '/api/routes') return json(await listRoutes(env.DB))
       if (url.pathname === '/api/route') return await oneRoute(env.DB, url.searchParams)
+      if (url.pathname === '/api/updates') return json(await listUpdates(env.DB))
       return json({ error: 'There is nothing at this address.' }, 404)
     } catch (err) {
       console.error(err)
@@ -26,12 +28,35 @@ export default {
 const lagosToday = () => new Date(Date.now() + 3600e3).toISOString().slice(0, 10) // Nigeria is always UTC+1
 
 async function listRoutes(db) {
-  const [cities, fares] = await db.batch([
-    db.prepare('SELECT code, name FROM cities ORDER BY name'),
-    db.prepare('SELECT origin, destination, mode, low_ngn, low_until, low_after_ngn, as_of, is_sample FROM fare_ranges ORDER BY origin, destination, low_ngn'),
+  const [cities, fares, notices] = await db.batch([
+    db.prepare('SELECT code, name, lat, lon, airport_ground_min FROM cities ORDER BY name'),
+    db.prepare('SELECT origin, destination, mode, low_ngn, low_until, low_after_ngn, duration_min, is_sample FROM fare_ranges ORDER BY origin, destination, low_ngn'),
+    db.prepare('SELECT mode, until, text FROM notices'),
   ])
   const today = lagosToday()
-  return { cities: cities.results, fares: fares.results.map(({ low_until, low_after_ngn, ...f }) => ({ ...f, low_ngn: low_until && today > low_until ? low_after_ngn : f.low_ngn })) }
+  return { cities: cities.results, notices: notices.results.filter((n) => today <= n.until), fares: fares.results.map(({ low_until, low_after_ngn, ...f }) => ({ ...f, low_ngn: low_until && today > low_until ? low_after_ngn : f.low_ngn })) }
+}
+
+async function listUpdates(db) {
+  const today = lagosToday()
+  const [notices, services, reports] = await db.batch([
+    db.prepare('SELECT mode, until, text FROM notices WHERE until >= ?1').bind(today),
+    db.prepare('SELECT * FROM fare_ranges WHERE low_ngn IS NULL OR low_until >= ?1 ORDER BY origin, destination').bind(today),
+    db.prepare('SELECT * FROM traveller_reports ORDER BY posted_on DESC, id LIMIT 40'),
+  ])
+  // Both directions of a service usually change together, so each pair is listed once.
+  const once = new Map()
+  for (const r of services.results) {
+    const key = [r.mode, ...[r.origin, r.destination].sort()].join()
+    if (!once.has(key)) once.set(key, r)
+  }
+  const service = (r) => ({ mode: r.mode, origin: r.origin, destination: r.destination, as_of: r.as_of })
+  return {
+    notices: notices.results,
+    suspended: [...once.values()].filter((r) => r.low_ngn === null).map((r) => ({ ...service(r), text: r.basis })),
+    discounts: [...once.values()].filter((r) => r.low_ngn !== null).map((r) => ({ ...service(r), low_ngn: r.low_ngn, until: r.low_until, then_ngn: r.low_after_ngn })),
+    reports: reports.results,
+  }
 }
 
 async function oneRoute(db, params) {

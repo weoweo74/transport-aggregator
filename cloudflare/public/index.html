@@ -14,31 +14,41 @@
 </head>
 <body>
   <header class="sign">
-    <div class="wrap">
+    <div class="bar-top">
       <a class="brand" href="/">NaijaFares</a>
-      <form id="search" class="ask">
-        <span class="ask__line"><label for="from">From</label> <select id="from" name="from"></select></span>
-        <button type="button" id="swap" class="swap" aria-label="Swap the two cities">
-          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 4v14M3 14l4 4 4-4M17 20V6M13 10l4-4 4 4" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>
-        </button>
-        <span class="ask__line"><label for="to">to</label> <select id="to" name="to"></select></span>
-      </form>
+      <nav aria-label="Sections"><a id="nav-fares" href="/">Fares</a><a id="nav-updates" href="/updates">Updates</a></nav>
+    </div>
+    <div id="ask" class="ask">
+      <div class="ask__rows">
+        <button type="button" id="from"><span>From</span> <b></b></button>
+        <button type="button" id="to"><span>To</span> <b></b></button>
+      </div>
+      <button type="button" id="swap" class="swap" aria-label="Swap the two cities" hidden>
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 4v14M3 14l4 4 4-4M17 20V6M13 10l4-4 4 4" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>
+      </button>
     </div>
   </header>
-  <p id="sample" class="sample" hidden><span class="wrap">These are sample prices for testing, not real fares. Do not plan a trip with them.</span></p>
-  <main class="wrap" id="main" aria-live="polite"><p class="quiet">Loading prices…</p></main>
-  <section class="wrap" id="others" hidden>
-    <h2>Other routes</h2>
-    <ul id="routes" class="routes"></ul>
-    <details id="more"><summary>Show all routes</summary><ul id="more-routes" class="routes"></ul></details>
+  <section id="map" class="map" aria-label="Map of Nigeria">
+    <svg aria-hidden="true"></svg>
+    <div class="map__labels"></div>
+    <div class="map__zoom">
+      <button type="button" aria-label="Zoom in"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+      <button type="button" aria-label="Zoom out"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+    </div>
+    <p class="map__caption"></p>
   </section>
-  <footer class="wrap foot">
-    <p>Prices are for one adult, one way. They are ranges, not quotes, and the operator sets the final fare. Holiday prices are left out of the ranges. NaijaFares does not sell tickets.</p>
-    <p>Flight times add the trip to the airport, check-in and the ride into town, using fixed estimates for each city.</p>
-    <p id="install-ios" hidden>To keep NaijaFares on your phone, tap Share, then Add to Home Screen.</p>
-    <button id="install" class="install" hidden>Install the app</button>
-  </footer>
-  <noscript><p class="wrap">NaijaFares needs JavaScript to show prices.</p></noscript>
+  <div class="panel" id="panel">
+    <p id="sample" class="sample" hidden>These are sample prices for testing, not real fares. Do not plan a trip with them.</p>
+    <main id="main"><p class="quiet">Loading prices…</p></main>
+    <footer class="foot">
+      <p>Prices are for one adult, one way. They are ranges, not quotes, and the operator sets the final fare. Holiday prices are left out of the ranges. NaijaFares does not sell tickets.</p>
+      <p>Flight times add the trip to the airport, check-in and the ride into town, using fixed estimates for each city.</p>
+      <p id="install-ios" hidden>To keep NaijaFares on your phone, tap Share, then Add to Home Screen.</p>
+      <button id="install" class="solid" hidden>Install the app</button>
+    </footer>
+  </div>
+  <p id="status" class="unseen" role="status"></p>
+  <noscript><p>NaijaFares needs JavaScript to show prices.</p></noscript>
   <script type="module" src="/app.js"></script>
 </body>
 </html>
