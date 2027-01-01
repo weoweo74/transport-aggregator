@@ -86,3 +86,20 @@ jobs:
 
       - run: npm ci
       - run: npm test
+
+  cloudflare:
+    name: Cloudflare site tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: cloudflare
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      # The tests use only what ships with Node, so there is nothing to install.
+      - run: npm test

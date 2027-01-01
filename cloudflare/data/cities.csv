@@ -1,0 +1,23 @@
+code,name,has_airport,airport_ground_min,overseas
+LOS,Lagos,1,150,0
+ABV,Abuja,1,90,0
+PHC,Port Harcourt,1,90,0
+KAN,Kano,1,90,0
+IBA,Ibadan,1,90,0
+ENU,Enugu,1,90,0
+BNI,Benin City,1,90,0
+QOW,Owerri,1,90,0
+KAD,Kaduna,1,90,0
+CBQ,Calabar,1,90,0
+QUO,Uyo,1,90,0
+JOS,Jos,1,90,0
+QRW,Warri,1,90,0
+ABB,Asaba,1,90,0
+AKR,Akure,1,90,0
+ILR,Ilorin,1,90,0
+SKO,Sokoto,1,90,0
+MIU,Maiduguri,1,90,0
+ONI,Onitsha,0,0,0
+ABA,Aba,0,0,0
+ITK,Itakpe,0,0,0
+LON,London,1,120,1

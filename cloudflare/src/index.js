@@ -1,0 +1,88 @@
+// The API behind the website. Two read-only endpoints:
+//   GET /api/routes                    cities and every route that has a price
+//   GET /api/route?from=LOS&to=ABV     one route: ranges, evidence, traveller reports
+const MODES = ['road', 'train', 'air']
+
+const json = (body, status = 200) => Response.json(body, {
+  status,
+  headers: { 'Cache-Control': status === 200 ? 'public, max-age=300' : 'no-store', 'X-Content-Type-Options': 'nosniff' },
+})
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url)
+    if (request.method !== 'GET' && request.method !== 'HEAD') return json({ error: 'Only GET is supported.' }, 405)
+    try {
+      if (url.pathname === '/api/routes') return json(await listRoutes(env.DB))
+      if (url.pathname === '/api/route') return await oneRoute(env.DB, url.searchParams)
+      return json({ error: 'There is nothing at this address.' }, 404)
+    } catch (err) {
+      console.error(err)
+      return json({ error: 'The price database did not answer. Try again in a minute.' }, 500)
+    }
+  },
+}
+
+const lagosToday = () => new Date(Date.now() + 3600e3).toISOString().slice(0, 10) // Nigeria is always UTC+1
+
+async function listRoutes(db) {
+  const [cities, fares] = await db.batch([
+    db.prepare('SELECT code, name FROM cities ORDER BY name'),
+    db.prepare('SELECT origin, destination, mode, low_ngn, low_until, low_after_ngn, as_of, is_sample FROM fare_ranges ORDER BY origin, destination, low_ngn'),
+  ])
+  const today = lagosToday()
+  return { cities: cities.results, fares: fares.results.map(({ low_until, low_after_ngn, ...f }) => ({ ...f, low_ngn: low_until && today > low_until ? low_after_ngn : f.low_ngn })) }
+}
+
+async function oneRoute(db, params) {
+  const from = (params.get('from') ?? '').toUpperCase()
+  const to = (params.get('to') ?? '').toUpperCase()
+  if (from === to) return json({ error: 'Choose two different cities.' }, 400)
+
+  const pair = '((origin = ?1 AND destination = ?2) OR (origin = ?2 AND destination = ?1))'
+  const [cities, ranges, observations, reports] = await db.batch([
+    db.prepare('SELECT * FROM cities WHERE code IN (?1, ?2)').bind(from, to),
+    db.prepare(`SELECT * FROM fare_ranges WHERE ${pair}`).bind(from, to),
+    db.prepare(`SELECT * FROM fare_observations WHERE ${pair} ORDER BY observed_on DESC, id LIMIT 60`).bind(from, to),
+    // Reports about this route first, then those about one of its cities, then general
+    // ones. A report naming any other city is left out, as is a mode the route lacks.
+    db.prepare(`SELECT * FROM traveller_reports
+                WHERE COALESCE(origin, ?1) IN (?1, ?2) AND COALESCE(destination, ?2) IN (?1, ?2)
+                  AND (mode IS NULL OR mode IN (SELECT mode FROM fare_ranges WHERE ${pair}))
+                ORDER BY (origin IS NULL) + (destination IS NULL), posted_on DESC, id LIMIT 8`).bind(from, to),
+  ])
+  const today = lagosToday()
+  const city = Object.fromEntries(cities.results.map((c) => [c.code, c]))
+  if (!city[from] || !city[to]) return json({ error: 'We do not cover one of those cities.' }, 404)
+
+  const modes = city[from].overseas || city[to].overseas ? ['air'] : MODES
+  const options = modes.map((mode) => {
+    const rows = ranges.results.filter((r) => r.mode === mode)
+    // Prefer a price for this direction. Otherwise use the return direction and say so.
+    const exact = rows.find((r) => r.origin === from)
+    const r = exact ?? rows[0]
+    if (!r) {
+      const noAirport = mode === 'air' ? [city[from], city[to]].find((c) => !c.has_airport) : null
+      return { mode, available: false, reason: noAirport ? `${noAirport.name} has no airport.` : `We have no ${mode} price for this route yet.` }
+    }
+    if (r.low_ngn === null) return { mode, available: false, reason: r.basis }
+    // While a discount runs, the usual full price would mislead, so it is left out.
+    const discounted = r.low_until !== null && today <= r.low_until
+    const ground = mode === 'air' ? city[from].airport_ground_min + city[to].airport_ground_min : 0
+    return {
+      mode, available: true,
+      low_ngn: r.low_until && !discounted ? r.low_after_ngn : r.low_ngn,
+      typical_ngn: discounted ? null : r.typical_ngn, high_ngn: r.high_ngn,
+      duration_min: r.duration_min,
+      total_min: r.duration_min === null ? null : r.duration_min + ground,
+      discount: discounted ? { until: r.low_until, then_ngn: r.low_after_ngn } : null,
+      confidence: r.confidence, as_of: r.as_of, basis: r.basis,
+      is_sample: r.is_sample === 1, other_direction: !exact,
+    }
+  })
+  return json({
+    from: { code: from, name: city[from].name },
+    to: { code: to, name: city[to].name },
+    options, observations: observations.results, reports: reports.results,
+  })
+}

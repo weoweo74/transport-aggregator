@@ -1,0 +1,17 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "naijafares",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-17",
+  // The website files. Anything under /api/ goes to src/index.js instead.
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  // D1 is Cloudflare's hosted SQLite database.
+  "d1_databases": [
+    { "binding": "DB", "database_name": "naijafares-db", "database_id": "4d15f90e-5ef1-4386-87c6-ee8726c5d0d7" }
+  ],
+  "observability": { "enabled": true }
+}

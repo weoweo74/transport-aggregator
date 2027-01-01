@@ -1,0 +1,77 @@
+/* Lagos danfo bus: flat yellow body, two black stripes. */
+@font-face { font-family: Familjen; src: url(/fonts/familjen-latin.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: Familjen; src: url(/fonts/familjen-naira.woff2) format("woff2"); font-weight: 400 700; font-display: swap; unicode-range: U+20A6; }
+
+:root {
+  color-scheme: light;
+  --yellow: #ffc414;
+  --ink: #16150f;
+  --soft: #5d5a4e;
+  --line: #dedbd0;
+  --track: #f0eee6;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: #fff; color: var(--ink); font: 400 1.0625rem/1.5 Familjen, system-ui, sans-serif; }
+.wrap { display: block; width: 100%; max-width: 60rem; margin-inline: auto; padding-inline: max(1.25rem, env(safe-area-inset-left)); }
+a { color: inherit; text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+h1, h2, h3, p, ul { margin: 0; }
+h1, h2 { font-weight: 700; line-height: 1.15; letter-spacing: -.02em; text-wrap: balance; }
+h1 { font-size: clamp(1.6rem, 4vw, 2.1rem); }
+h2 { font-size: 1.3rem; }
+
+.sign { background: var(--yellow); padding: max(1rem, env(safe-area-inset-top)) 0 0; }
+.sign::after { content: ""; display: block; height: 20px; margin-top: 1.75rem; background: linear-gradient(var(--ink) 0 7px, transparent 7px 13px, var(--ink) 13px 20px); }
+.brand { font-weight: 700; text-decoration: none; display: inline-block; padding-block: .4rem; }
+.ask { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1rem; margin-top: 1rem; font-weight: 700; font-size: clamp(1.9rem, 6.5vw, 3.25rem); letter-spacing: -.03em; line-height: 1.2; }
+.ask__line { display: inline-flex; align-items: baseline; gap: .3em; min-width: 0; }
+.ask select {
+  font: inherit; letter-spacing: inherit; color: inherit; max-width: 100%; min-width: 0; cursor: pointer;
+  appearance: none; border: 0; border-bottom: 3px solid var(--ink); border-radius: 0; padding: 0 .75em 0 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2316150f' stroke-width='2'/%3E%3C/svg%3E") no-repeat right center / .42em;
+  field-sizing: content;
+}
+.ask option { font-size: 1rem; }
+.swap { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--ink); color: var(--yellow); cursor: pointer; }
+
+.sample { background: #a3211a; color: #fff; font-weight: 600; padding-block: .7rem; }
+main { padding-block: 2rem 1rem; }
+.lead { color: var(--soft); margin-top: .4rem; max-width: 42rem; }
+.quiet { color: var(--soft); }
+
+/* One shared naira scale for all modes, so bar position is the comparison. */
+.modes { list-style: none; padding: 0; margin-top: 1.5rem; border-top: 2px solid var(--ink); }
+.mode { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: .25rem 1.5rem; padding-block: 1.25rem; border-bottom: 1px solid var(--line); }
+.mode h3 { display: flex; align-items: center; gap: .55rem; font-size: 1.125rem; align-self: start; }
+.mode svg { flex: none; }
+.price { font-size: clamp(1.35rem, 4.5vw, 1.75rem); font-weight: 700; letter-spacing: -.02em; line-height: 1.25; }
+.time { color: var(--soft); }
+.bar { position: relative; height: 14px; background: var(--track); margin-block: .7rem .6rem; }
+.bar i { position: absolute; inset-block: 0; background: var(--yellow); min-width: 6px; box-shadow: inset 0 0 0 1.5px var(--ink); }
+.bar b { position: absolute; inset-block: -4px; width: 3px; margin-left: -1.5px; background: var(--ink); }
+.detail { font-size: .95rem; color: var(--soft); }
+.mode--none { color: var(--soft); }
+.scale { font-size: .875rem; color: var(--soft); margin-top: .7rem; }
+
+section, .block { margin-top: 2.5rem; }
+.list { list-style: none; padding: 0; margin-top: .75rem; }
+.list li { padding-block: .8rem; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+.list strong { font-weight: 700; }
+.meta { display: block; font-size: .9rem; color: var(--soft); }
+summary { cursor: pointer; font-weight: 600; padding-block: .8rem; border-top: 1px solid var(--line); }
+.routes { list-style: none; padding: 0; margin-top: .75rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); column-gap: 2rem; }
+.routes a { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; padding-block: .75rem; border-top: 1px solid var(--line); text-decoration: none; font-weight: 600; }
+.routes a:hover span:first-child { text-decoration: underline; }
+.routes span + span { color: var(--soft); font-weight: 400; }
+.install, .retry { font: inherit; font-weight: 700; min-height: 44px; padding: .5rem 1.1rem; border: 0; border-radius: 4px; background: var(--ink); color: #fff; cursor: pointer; margin-top: 1rem; }
+.foot { margin-top: 3rem; padding-block: 1.5rem max(2.5rem, env(safe-area-inset-bottom)); font-size: .95rem; color: var(--soft); }
+.foot p { max-width: 42rem; margin-bottom: .6rem; }
+
+@media (max-width: 34rem) {
+  .mode { grid-template-columns: minmax(0, 1fr); }
+  /* Cities stack on a phone with the swap button beside them. */
+  .ask { display: grid; grid-template-columns: minmax(0, 1fr) auto; font-size: clamp(1.9rem, 9vw, 2.5rem); }
+  .ask__line { grid-column: 1; }
+  .swap { grid-column: 2; grid-row: 1 / span 2; }
+}
