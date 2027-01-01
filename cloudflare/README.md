@@ -44,6 +44,27 @@ to share their vehicles' GPS.
 Ranges are replaced on each load. Observations and reports accumulate, so a daily
 refresh can build up price history.
 
+## Daily refresh
+
+Cloudflare runs `src/refresh.js` every three hours. It cannot be started from the web.
+
+| Source | What it gives | How |
+|---|---|---|
+| GUO Transport | Bus fares on 51 routes, for travel two weeks ahead | Its public booking search, 10 routes a run with a second between them, so each route is checked once a day |
+| Daily Trust, Nairametrics, Vanguard | Headlines about travel | Their public news feeds |
+| GDELT Project | Headlines from other Nigerian papers | Its free search |
+
+- A bus fare counts only if the answer names the route and day asked for, and it is not
+  far outside the known range. Other fares are held back and noted in `refresh_status`.
+- Headlines are shown word for word with a link. No price is ever read out of one.
+- New ranges go to `fare_live`, using the same rule as the first data set. The
+  `current_ranges` view picks whichever is newer, `fare_live` or the CSV range, so
+  publishing the site does not wipe what the refresh learned.
+- `refresh_status` has one row per source, with its last try and last success. The site
+  says so when a check fails or nothing has worked for 36 hours.
+- Air fares, train fares and traveller reports are not refreshed. They come from the CSVs.
+- Left out because their terms do not allow it: Google News feeds and Telegram channels.
+
 ## Run it
 
 Needs Node 22.13 or newer.

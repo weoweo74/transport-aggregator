@@ -13,5 +13,7 @@
   "d1_databases": [
     { "binding": "DB", "database_name": "naijafares-db", "database_id": "4d15f90e-5ef1-4386-87c6-ee8726c5d0d7" }
   ],
+  // Runs the daily refresh: every three hours, in UTC.
+  "triggers": { "crons": ["25 */3 * * *"] },
   "observability": { "enabled": true }
 }

@@ -1,22 +1,14 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { DatabaseSync } from 'node:sqlite'
 import { readFileSync } from 'node:fs'
 import worker from '../src/index.js'
+import { database } from './database.mjs'
 import { buildSeed, loadData, parseCsv } from '../scripts/build-seed.mjs'
 
 const here = (p) => new URL(`../${p}`, import.meta.url)
 const cities = parseCsv(readFileSync(here('data/cities.csv'), 'utf8'))
 const range = (o) => ({ origin: 'LOS', destination: 'IBA', mode: 'train', low_ngn: '100', typical_ngn: '', high_ngn: '200', duration_min: '', confidence: 'high', as_of: '2027-01-01', basis: '', ...o })
 
-// Real SQLite behind the small part of the D1 interface the Worker uses.
-function database(seed) {
-  const db = new DatabaseSync(':memory:')
-  for (const m of ['0001_schema', '0002_holiday_prices', '0003_city_positions']) db.exec(readFileSync(here(`migrations/${m}.sql`), 'utf8'))
-  for (const s of [seed].flat()) db.exec(s)
-  const prepare = (sql, args = []) => ({ bind: (...a) => prepare(sql, a), all: () => ({ results: db.prepare(sql).all(...args) }) })
-  return { prepare, batch: async (list) => list.map((s) => s.all()) }
-}
 const call = (db, path, init) => worker.fetch(new Request(`https://x${path}`, init), { DB: db })
 const mode = (body, m) => body.options.find((o) => o.mode === m)
 
