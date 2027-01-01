@@ -12,7 +12,7 @@ const range = (o) => ({ origin: 'LOS', destination: 'IBA', mode: 'train', low_ng
 // Real SQLite behind the small part of the D1 interface the Worker uses.
 function database(seed) {
   const db = new DatabaseSync(':memory:')
-  for (const m of ['0001_schema', '0002_holiday_prices']) db.exec(readFileSync(here(`migrations/${m}.sql`), 'utf8'))
+  for (const m of ['0001_schema', '0002_holiday_prices', '0003_city_positions']) db.exec(readFileSync(here(`migrations/${m}.sql`), 'utf8'))
   for (const s of [seed].flat()) db.exec(s)
   const prepare = (sql, args = []) => ({ bind: (...a) => prepare(sql, a), all: () => ({ results: db.prepare(sql).all(...args) }) })
   return { prepare, batch: async (list) => list.map((s) => s.all()) }
@@ -108,4 +108,24 @@ test('holiday prices show beside the range until the notice ends, for that direc
   assert.deepEqual(await at('2027-01-15T12:00:00Z', '/api/route?from=LOS&to=IBA'), { text: 'Holiday fares.', low_ngn: 300, high_ngn: 400 })
   assert.equal((await at('2027-01-15T12:00:00Z', '/api/route?from=IBA&to=LOS')).low_ngn, null)
   assert.equal(await at('2027-01-16T12:00:00Z', '/api/route?from=LOS&to=IBA'), null)
+})
+
+test('updates list current warnings, discounts and suspensions once per pair', async (t) => {
+  const pair = (o) => [range(o), range({ ...o, origin: o?.destination ?? 'IBA', destination: 'LOS' })]
+  const db = database(buildSeed({ cities, notices: [{ mode: 'road', until: '2027-01-15', text: 'Holiday fares.' }], ranges: [
+    ...pair({ low_until: '2027-01-18', low_after_ngn: '150' }), ...pair({ destination: 'ABV', low_ngn: '', high_ngn: '', basis: 'Suspended.' }), range({ destination: 'PHC', mode: 'road' })] }))
+  const at = async (iso) => {
+    t.mock.timers.enable({ apis: ['Date'], now: new Date(iso) })
+    const u = await (await call(db, '/api/updates')).json()
+    const routes = await (await call(db, '/api/routes')).json()
+    t.mock.timers.reset()
+    return [u.notices.length, u.discounts.length, u.suspended.length, routes.notices.length]
+  }
+  assert.deepEqual(await at('2027-01-10T12:00:00Z'), [1, 1, 1, 1])
+  assert.deepEqual(await at('2027-01-20T12:00:00Z'), [0, 0, 1, 0])
+})
+
+test('every city in Nigeria has a place on the map', () => {
+  for (const c of cities.filter((c) => c.overseas === '0')) assert.ok(c.lat > 4 && c.lat < 14 && c.lon > 2.6 && c.lon < 14.7, c.name)
+  assert.throws(() => buildSeed({ cities: [{ ...cities[0], lon: '' }], ranges: [] }), /lat and lon go together/)
 })

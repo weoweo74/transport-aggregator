@@ -8,7 +8,8 @@ PostgreSQL or FastAPI parts of the original project.
 | Piece | In plain terms |
 |---|---|
 | `public/` | The website: plain HTML, CSS and JavaScript, no build step |
-| `src/index.js` | The API. Runs two sets of SQL queries and returns JSON |
+| `public/map.js` | Draws the map. No map service, key or cost: outlines are in `map-data.js`, city positions in the database |
+| `src/index.js` | The API. Runs the SQL queries and returns JSON |
 | `migrations/` | The table definitions. D1 is SQLite, so the SQL differs a little from T-SQL |
 | `data/` | The fares as CSV files, easy to write from R with `readr::write_csv()` |
 | `scripts/build-seed.mjs` | Checks the CSVs and turns them into `seed.sql` |
@@ -32,9 +33,13 @@ to the second price by itself. `season` is `festive` for Christmas-period prices
 `festive_peaks.csv` holds holiday prices per route, and `notices.csv` a warning per mode
 with its last day. Until that day the site shows both beside the ordinary range.
 
-City codes are in `data/cities.csv`. The airport ground times there come from the
+City codes are in `data/cities.csv`, with `lat` and `lon` in degrees for the map. Leave both blank
+for a city that should not be drawn, such as one overseas. The airport ground times there come from the
 original project for Lagos, Abuja and Port Harcourt. London uses its Heathrow figure.
 The other cities use the same 90 minutes as Abuja, which is an assumption.
+
+The map shows dated prices and reports. It has no live vehicle positions: those would need operators
+to share their vehicles' GPS.
 
 Ranges are replaced on each load. Observations and reports accumulate, so a daily
 refresh can build up price history.

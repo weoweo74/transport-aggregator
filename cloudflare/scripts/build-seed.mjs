@@ -78,7 +78,15 @@ export function buildSeed({ cities, ranges, observations = [], reports = [], pea
   })
 
   const values = {
-    cities: cities.map((c) => [c.code, c.name, Number(c.has_airport), Number(c.airport_ground_min), Number(c.overseas)]),
+    cities: check('cities', cities, (r, c) => {
+      const place = (k) => {
+        if (!r[k]) return null
+        if (!/^-?\d+(\.\d+)?$/.test(r[k])) c.fail(`${k} "${r[k]}" is not a number of degrees`)
+        return Number(r[k])
+      }
+      if (!r.lat !== !r.lon) c.fail('lat and lon go together')
+      return [r.code, r.name, Number(r.has_airport), Number(r.airport_ground_min), Number(r.overseas), place('lat'), place('lon')]
+    }),
     fare_ranges: check('fare_ranges', ranges, (r, c) => {
       const low = c.int('low_ngn'), typical = c.int('typical_ngn'), high = c.int('high_ngn'), after = c.int('low_after_ngn')
       if ((low === null) !== (high === null)) c.fail('low_ngn and high_ngn must both be filled, or both blank for a suspended service')
@@ -111,7 +119,7 @@ export function buildSeed({ cities, ranges, observations = [], reports = [], pea
   if (problems.length) throw new Error(`The data files have problems:\n  ${problems.join('\n  ')}`)
 
   const columns = {
-    cities: 'code, name, has_airport, airport_ground_min, overseas',
+    cities: 'code, name, has_airport, airport_ground_min, overseas, lat, lon',
     fare_ranges: 'origin, destination, mode, low_ngn, typical_ngn, high_ngn, duration_min, confidence, as_of, basis, is_sample, low_until, low_after_ngn',
     fare_observations: 'origin, destination, mode, operator, service_class, price_low_ngn, price_high_ngn, observed_on, source_type, source_name, source_url, note, season',
     traveller_reports: 'posted_on, platform, url, mode, origin, destination, sentiment, topic, summary',
@@ -120,7 +128,7 @@ export function buildSeed({ cities, ranges, observations = [], reports = [], pea
   }
   const insert = (table, tail) => values[table].map((v) => `INSERT INTO ${table} (${columns[table]}) VALUES (${v.map(sql).join(', ')}) ${tail};`)
   return [
-    ...insert('cities', 'ON CONFLICT (code) DO UPDATE SET name = excluded.name, has_airport = excluded.has_airport, airport_ground_min = excluded.airport_ground_min, overseas = excluded.overseas'),
+    ...insert('cities', 'ON CONFLICT (code) DO UPDATE SET name = excluded.name, has_airport = excluded.has_airport, airport_ground_min = excluded.airport_ground_min, overseas = excluded.overseas, lat = excluded.lat, lon = excluded.lon'),
     // These are the current picture, so they are replaced. Observations and reports only accumulate.
     ...['fare_ranges', 'fare_peaks', 'notices'].flatMap((t) => [`DELETE FROM ${t};`, ...insert(t, '')]),
     ...insert('fare_observations', 'ON CONFLICT DO NOTHING'),

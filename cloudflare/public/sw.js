@@ -1,7 +1,7 @@
 // Lets the app open without a connection. Always tries the network first, so
 // nobody sees an old price while online. Saved copies are only the fallback.
-const CACHE = 'naijafares-v1'
-const SHELL = ['/', '/app.js', '/styles.css', '/icon.svg', '/manifest.webmanifest', '/fonts/familjen-latin.woff2', '/fonts/familjen-naira.woff2', '/api/routes']
+const CACHE = 'naijafares-v2'
+const SHELL = ['/', '/app.js', '/map.js', '/map-data.js', '/styles.css', '/icon.svg', '/manifest.webmanifest', '/fonts/familjen-latin.woff2', '/fonts/familjen-naira.woff2', '/api/routes', '/api/updates']
 
 self.addEventListener('install', (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())))
 self.addEventListener('activate', (e) => e.waitUntil(
