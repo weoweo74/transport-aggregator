@@ -62,10 +62,15 @@ function summary(route, open) {
   if (open.length < 2) return open.length ? `We only have ${MODE[open[0].mode].name.toLowerCase()} prices for this route so far.` : 'No prices for this route right now.'
   const cheap = open.reduce((a, b) => (b.low_ngn < a.low_ngn ? b : a))
   const timed = open.filter((o) => o.total_min)
-  const text = `${MODE[cheap.mode].name} is cheapest, from ${naira(cheap.low_ngn)}.`
+  const text = `${MODE[cheap.mode].name} is ${cheap.holiday ? 'normally ' : ''}cheapest, from ${naira(cheap.low_ngn)}.`
   if (timed.length < 2) return text
   const fast = timed.reduce((a, b) => (b.total_min < a.total_min ? b : a))
   return fast === cheap ? `${text} It is also the quickest.` : `${text} ${MODE[fast.mode].name} is quickest, about ${hours(fast.total_min)} in all.`
+}
+
+function holidayText(h) {
+  if (!h.low_ngn) return `${h.text} You may pay more than this range.`
+  return `${h.text} We found ${h.low_ngn === h.high_ngn ? naira(h.low_ngn) : `${naira(h.low_ngn)} to ${naira(h.high_ngn)}`} for holiday travel on this route.`
 }
 
 function modeRow(route, o, max) {
@@ -87,12 +92,13 @@ function modeRow(route, o, max) {
     el('div', { class: 'bar', 'aria-hidden': 'true' },
       el('i', { style: { left: pct(o.low_ngn), width: pct(o.high_ngn - o.low_ngn) } }),
       o.typical_ngn ? el('b', { style: { left: pct(o.typical_ngn) } }) : null),
+    o.holiday ? el('p', { class: 'holiday' }, holidayText(o.holiday)) : null,
     notes ? el('p', { class: 'detail' }, notes) : null,
     o.basis ? el('p', { class: 'detail' }, `${o.basis} Last checked ${day(o.as_of)}.`) : null))
 }
 
 function priceRow(o) {
-  const note = [o.season === 'festive' ? 'Christmas-period price, not counted in the range' : null, o.note].filter(Boolean).join('. ')
+  const note = [o.season === 'festive' ? 'Holiday price, not counted in the range' : null, o.note].filter(Boolean).join('. ')
   return el('li', {},
     el('strong', {}, o.price_low_ngn === o.price_high_ngn ? naira(o.price_low_ngn) : `${naira(o.price_low_ngn)} to ${naira(o.price_high_ngn)}`),
     ` ${[MODE[o.mode].name, o.operator, o.service_class].filter(Boolean).join(', ')}`,

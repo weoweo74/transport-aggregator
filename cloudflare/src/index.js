@@ -40,7 +40,7 @@ async function oneRoute(db, params) {
   if (from === to) return json({ error: 'Choose two different cities.' }, 400)
 
   const pair = '((origin = ?1 AND destination = ?2) OR (origin = ?2 AND destination = ?1))'
-  const [cities, ranges, observations, reports] = await db.batch([
+  const [cities, ranges, observations, reports, peaks, notices] = await db.batch([
     db.prepare('SELECT * FROM cities WHERE code IN (?1, ?2)').bind(from, to),
     db.prepare(`SELECT * FROM fare_ranges WHERE ${pair}`).bind(from, to),
     db.prepare(`SELECT * FROM fare_observations WHERE ${pair} ORDER BY observed_on DESC, id LIMIT 60`).bind(from, to),
@@ -50,6 +50,8 @@ async function oneRoute(db, params) {
                 WHERE COALESCE(origin, ?1) IN (?1, ?2) AND COALESCE(destination, ?2) IN (?1, ?2)
                   AND (mode IS NULL OR mode IN (SELECT mode FROM fare_ranges WHERE ${pair}))
                 ORDER BY (origin IS NULL) + (destination IS NULL), posted_on DESC, id LIMIT 8`).bind(from, to),
+    db.prepare('SELECT * FROM fare_peaks WHERE origin = ?1 AND destination = ?2').bind(from, to),
+    db.prepare('SELECT * FROM notices'),
   ])
   const today = lagosToday()
   const city = Object.fromEntries(cities.results.map((c) => [c.code, c]))
@@ -68,6 +70,9 @@ async function oneRoute(db, params) {
     if (r.low_ngn === null) return { mode, available: false, reason: r.basis }
     // While a discount runs, the usual full price would mislead, so it is left out.
     const discounted = r.low_until !== null && today <= r.low_until
+    // Holiday prices count only for the direction asked, since the rush runs one way.
+    const notice = notices.results.find((n) => n.mode === mode && today <= n.until)
+    const peak = peaks.results.find((p) => p.mode === mode)
     const ground = mode === 'air' ? city[from].airport_ground_min + city[to].airport_ground_min : 0
     return {
       mode, available: true,
@@ -76,6 +81,7 @@ async function oneRoute(db, params) {
       duration_min: r.duration_min,
       total_min: r.duration_min === null ? null : r.duration_min + ground,
       discount: discounted ? { until: r.low_until, then_ngn: r.low_after_ngn } : null,
+      holiday: notice ? { text: notice.text, low_ngn: peak?.low_ngn ?? null, high_ngn: peak?.high_ngn ?? null } : null,
       confidence: r.confidence, as_of: r.as_of, basis: r.basis,
       is_sample: r.is_sample === 1, other_direction: !exact,
     }

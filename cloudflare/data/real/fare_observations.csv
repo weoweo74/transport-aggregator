@@ -142,8 +142,8 @@ LOS,PHC,air,United Nigeria,Economy,99440,99440,2026-11-22,news,TheRadar (Google 
 LOS,PHC,air,Green Africa,Economy,99000,99000,2026-11-22,news,TheRadar (Google Flights check),https://theradar.ng/lifestyle/lagos-flights-south-for-christmas-cost-roughly-25-to-3-times-late-november-fares-abuja-moved-less,Travel 27 Nov,before peak
 LOS,PHC,air,Air Peace,Economy,342193,342193,2026-11-22,news,TheRadar (Google Flights check),https://theradar.ng/lifestyle/lagos-flights-south-for-christmas-cost-roughly-25-to-3-times-late-november-fares-abuja-moved-less,Travel 18 and 20 Dec,festive
 LOS,PHC,air,Air Peace,Economy,119088,119088,2026-11-22,news,TheRadar (Google Flights check),https://theradar.ng/lifestyle/lagos-flights-south-for-christmas-cost-roughly-25-to-3-times-late-november-fares-abuja-moved-less,Travel 27 Nov,before peak
-LOS,PHC,air,ValueJet,Economy,250952,250952,2026-12-25,news,Leadership,https://leadership.ng/yuletide-airfares-to-south-east-hit-n510000-as-bus-fares-rise-across-states/,Travel 25 Dec,festive
 LOS,PHC,air,Enugu Air,Economy,301301,301301,2026-12-25,news,Leadership,https://leadership.ng/yuletide-airfares-to-south-east-hit-n510000-as-bus-fares-rise-across-states/,Travel 25 Dec,festive
+LOS,PHC,air,ValueJet,Economy,250952,250952,2026-12-25,news,Leadership,https://leadership.ng/yuletide-airfares-to-south-east-hit-n510000-as-bus-fares-rise-across-states/,Travel 25 Dec,festive
 LOS,PHC,air,United Nigeria,Economy,200000,200000,2026-12-25,news,Leadership,https://leadership.ng/yuletide-airfares-to-south-east-hit-n510000-as-bus-fares-rise-across-states/,Travel 25 Dec,festive
 LOS,PHC,air,Air Peace,Economy,102936,102936,2027-01-01,listing,SkyKoda route page (airline booking systems),https://www.skykoda.com/lagos-to-port-harcourt,Airline's cheapest fare in the weeks searched,current listing
 LOS,PHC,air,United Nigeria,Economy,112371,112371,2027-01-01,listing,SkyKoda route page (airline booking systems),https://www.skykoda.com/lagos-to-port-harcourt,Airline's cheapest fare in the weeks searched,current listing
@@ -169,9 +169,9 @@ LOS,QOW,air,Cheapest airline that week,Economy,242066,242066,2026-12-02,listing,
 LOS,QOW,air,Cheapest airline that week,Economy,112371,112371,2026-12-02,listing,SkyKoda route page (airline booking systems),https://www.skykoda.com/lagos-to-owerri,Cheapest fare for travel 17-23 Jan,current listing
 LOS,QOW,air,Cheapest airline that week,Economy,127613,127613,2026-12-02,listing,SkyKoda route page (airline booking systems),https://www.skykoda.com/lagos-to-owerri,Cheapest fare for travel 22-28 Jan,current listing
 LOS,QOW,air,Cheapest airline that week,Economy,112371,112371,2026-12-02,listing,SkyKoda route page (airline booking systems),https://www.skykoda.com/lagos-to-owerri,Cheapest fare for travel 1-7 Feb,current listing
+LOS,QOW,air,Enugu Air,Economy,356301,356301,2026-12-25,news,Leadership,https://leadership.ng/yuletide-airfares-to-south-east-hit-n510000-as-bus-fares-rise-across-states/,Travel 25 Dec,festive
 LOS,QOW,air,Air Peace,Economy,335500,335500,2026-12-25,news,Leadership,https://leadership.ng/yuletide-airfares-to-south-east-hit-n510000-as-bus-fares-rise-across-states/,Travel 25 Dec,festive
 LOS,QOW,air,United Nigeria,Economy,410000,510000,2026-12-25,news,Leadership,https://leadership.ng/yuletide-airfares-to-south-east-hit-n510000-as-bus-fares-rise-across-states/,Travel 25 Dec,festive
-LOS,QOW,air,Enugu Air,Economy,356301,356301,2026-12-25,news,Leadership,https://leadership.ng/yuletide-airfares-to-south-east-hit-n510000-as-bus-fares-rise-across-states/,Travel 25 Dec,festive
 LOS,QOW,air,ValueJet,Economy,326669,326669,2026-12-25,news,Leadership,https://leadership.ng/yuletide-airfares-to-south-east-hit-n510000-as-bus-fares-rise-across-states/,Travel 25 Dec,festive
 LOS,QOW,air,United Nigeria,Economy,78592,78592,2027-01-01,listing,SkyKoda fare guide (airline booking systems),https://www.skykoda.com/guides/how-much-is-a-flight-ticket-in-nigeria,Cheapest fare found,current listing
 LOS,QUO,air,Ibom Air,,200300,200300,2026-12-12,news,Legit.ng (airline fares),https://www.legit.ng/business-economy/money/1746375-christmas-travel-airlines-offering-cheapest-flight-tickets-popular-nigerian-routes/,Seen 4 Dec; the page does not say one-way,festive
@@ -210,30 +210,48 @@ ABV,BNI,road,GIGM,"Hiace, Jet or Toyota",45050,72750,2026-12-26,listing,Transita
 ABV,BNI,road,2 operators,All classes,27050,78000,2027-01-01,listing,Transita schedule index (Abuja),https://transita.ng/bus/abuja,,current listing
 ABV,CBQ,road,3 operators,All classes,49000,76550,2027-01-01,listing,Transita schedule index (Abuja),https://transita.ng/bus/abuja,,current listing
 ABV,ENU,road,GIGM,,68550,68550,2026-11-20,news,TheRadar (GIGM route-price page),https://theradar.ng/lifestyle/gigms-20-december-fares-from-lagos-run-naira16000-above-this-weekends-what-a-trip-home-costs,Travel 20 Dec,festive
-ABV,ENU,road,Not named,,35000,35000,2026-12-13,social,Punch on Telegram,https://t.me/PunchNewspaper/458870,"One traveller's account, 13 Dec",festive
 ABV,ENU,road,Not named,,22000,22000,2026-12-13,social,Punch on Telegram,https://t.me/PunchNewspaper/458870,Earlier price in one traveller's account,before peak
+ABV,ENU,road,Not named,,35000,35000,2026-12-13,social,Punch on Telegram,https://t.me/PunchNewspaper/458870,"One traveller's account, 13 Dec",festive
 ABV,ENU,road,Not named,Sienna,45000,50000,2026-12-25,news,Leadership,https://leadership.ng/yuletide-airfares-to-south-east-hit-n510000-as-bus-fares-rise-across-states/,Price before the Christmas rise,before peak
 ABV,ENU,road,Not named,Sienna,70000,70000,2026-12-25,news,Leadership,https://leadership.ng/yuletide-airfares-to-south-east-hit-n510000-as-bus-fares-rise-across-states/,,festive
 ABV,ENU,road,Chisco Transport,Evening coach,40000,40000,2026-12-25,news,Leadership,https://leadership.ng/yuletide-airfares-to-south-east-hit-n510000-as-bus-fares-rise-across-states/,Travel 12 Dec,before peak
 ABV,ENU,road,Chisco Transport,Evening coach,60000,60000,2026-12-25,news,Leadership,https://leadership.ng/yuletide-airfares-to-south-east-hit-n510000-as-bus-fares-rise-across-states/,Travel 18 to 24 Dec,festive
 ABV,ENU,road,GIGM,Hiace or Toyota,57550,74050,2026-12-26,listing,Transita GIGM price list,https://transita.ng/blog/gigm-price-list-2026-every-route-and-fare,,festive
 ABV,ENU,road,5 operators,All classes,39000,82000,2027-01-01,listing,Transita schedule index (Abuja),https://transita.ng/bus/abuja,,current listing
+ABV,ENU,road,GUO Transport,"Hiace, 15 seats",74000,74000,2027-01-01,operator,GUO Transport booking search,https://www.guotransport.com/booking,Travel 6 Jan,festive
+ABV,ENU,road,GUO Transport,"Sienna, 7 seats",94000,94000,2027-01-01,operator,GUO Transport booking search,https://www.guotransport.com/booking,Travel 6 Jan,festive
+ABV,ENU,road,GUO Transport,"Hiace Ultra, 12 seats",53000,53000,2027-01-01,operator,GUO Transport booking search,https://www.guotransport.com/booking,Travel 20 Jan,current listing
+ABV,ENU,road,GUO Transport,"Hiace, 15 seats",53000,53000,2027-01-01,operator,GUO Transport booking search,https://www.guotransport.com/booking,Travel 20 Jan,current listing
+ABV,ENU,road,GUO Transport,"Sienna, 7 seats",73000,73000,2027-01-01,operator,GUO Transport booking search,https://www.guotransport.com/booking,Travel 20 Jan,current listing
+ABV,ENU,road,GUO Transport,"Hiace Ultra, 12 seats",74000,74000,2027-01-01,operator,GUO Transport booking search,https://www.guotransport.com/booking,Travel 6 Jan,festive
 ABV,IBA,road,3 operators,All classes,35000,82000,2027-01-01,listing,Transita schedule index (Abuja),https://transita.ng/bus/abuja,,current listing
 ABV,JOS,road,Not named,,20000,22000,2026-12-26,listing,InTransit guide (method not stated),https://www.intransit.ng/blog/abuja-to-kano-kaduna-jos-bus-booking-guide-nigeria,Guide labels these indicative and gives no method,current listing
-ABV,KAD,road,"Jabi Park, various buses",,8000,8000,2026-12-24,news,The ICIR,https://www.icirnigeria.org/yuletide-high-bus-fares-unavailable-train-tickets-leave-abuja-travellers-with-tough-choices/,Price two weeks earlier,before peak
 ABV,KAD,road,"Jabi Park, various buses",,10000,10000,2026-12-24,news,The ICIR,https://www.icirnigeria.org/yuletide-high-bus-fares-unavailable-train-tickets-leave-abuja-travellers-with-tough-choices/,,festive
+ABV,KAD,road,"Jabi Park, various buses",,8000,8000,2026-12-24,news,The ICIR,https://www.icirnigeria.org/yuletide-high-bus-fares-unavailable-train-tickets-leave-abuja-travellers-with-tough-choices/,Price two weeks earlier,before peak
 ABV,KAD,road,Not named,,10000,18000,2026-12-26,listing,InTransit guide (method not stated),https://www.intransit.ng/blog/abuja-to-kano-kaduna-jos-bus-booking-guide-nigeria,Guide labels these indicative and gives no method,current listing
 ABV,KAN,road,Not named,,22000,28000,2026-12-26,listing,InTransit guide (method not stated),https://www.intransit.ng/blog/abuja-to-kano-kaduna-jos-bus-booking-guide-nigeria,Guide labels these indicative and gives no method,current listing
 ABV,LOS,road,GIGM,Hiace or Jet,56950,83550,2026-12-26,listing,Transita GIGM price list,https://transita.ng/blog/gigm-price-list-2026-every-route-and-fare,,current listing
 ABV,LOS,road,5 operators,All classes,40000,84000,2027-01-01,listing,Transita schedule index (Abuja),https://transita.ng/bus/abuja,,current listing
+ABV,LOS,road,GUO Transport,"Luxury, 51 seats",58000,58000,2027-01-01,operator,GUO Transport booking search,https://www.guotransport.com/booking,Travel 6 Jan,festive
+ABV,LOS,road,GUO Transport,"Hiace Ultra, 12 seats",55000,55000,2027-01-01,operator,GUO Transport booking search,https://www.guotransport.com/booking,Travel 20 Jan,current listing
+ABV,LOS,road,GUO Transport,"Hiace Ultra, 12 seats",76000,76000,2027-01-01,operator,GUO Transport booking search,https://www.guotransport.com/booking,Travel 6 Jan,festive
+ABV,LOS,road,GUO Transport,"Luxury, 51 seats",37000,37000,2027-01-01,operator,GUO Transport booking search,https://www.guotransport.com/booking,Travel 20 Jan,current listing
 ABV,ONI,road,Peace Mass Transit,,46000,46000,2026-12-25,news,Leadership,https://leadership.ng/yuletide-airfares-to-south-east-hit-n510000-as-bus-fares-rise-across-states/,,festive
 ABV,ONI,road,Chisco Transport,Evening coach,40000,40000,2026-12-25,news,Leadership,https://leadership.ng/yuletide-airfares-to-south-east-hit-n510000-as-bus-fares-rise-across-states/,Travel 12 Dec,before peak
 ABV,ONI,road,Chisco Transport,Evening coach,60000,60000,2026-12-25,news,Leadership,https://leadership.ng/yuletide-airfares-to-south-east-hit-n510000-as-bus-fares-rise-across-states/,Travel 18 to 24 Dec,festive
 ABV,ONI,road,3 operators,All classes,46000,102000,2027-01-01,listing,Transita schedule index (Abuja),https://transita.ng/bus/abuja,,current listing
+ABV,ONI,road,GUO Transport,"Sienna, 7 seats",94000,94000,2027-01-01,operator,GUO Transport booking search,https://www.guotransport.com/booking,Travel 6 Jan,festive
+ABV,ONI,road,GUO Transport,"Hiace Ultra, 12 seats",74000,74000,2027-01-01,operator,GUO Transport booking search,https://www.guotransport.com/booking,Travel 6 Jan,festive
+ABV,ONI,road,GUO Transport,"Hiace, 15 seats",74000,74000,2027-01-01,operator,GUO Transport booking search,https://www.guotransport.com/booking,Travel 6 Jan,festive
+ABV,ONI,road,GUO Transport,"Sienna, 7 seats",73000,73000,2027-01-01,operator,GUO Transport booking search,https://www.guotransport.com/booking,Travel 20 Jan,current listing
+ABV,ONI,road,GUO Transport,"Hiace Ultra, 12 seats",53000,53000,2027-01-01,operator,GUO Transport booking search,https://www.guotransport.com/booking,Travel 20 Jan,current listing
+ABV,ONI,road,GUO Transport,"Hiace, 15 seats",53000,53000,2027-01-01,operator,GUO Transport booking search,https://www.guotransport.com/booking,Travel 20 Jan,current listing
 ABV,PHC,road,Chisco Transport,Evening coach,40000,40000,2026-12-25,news,Leadership,https://leadership.ng/yuletide-airfares-to-south-east-hit-n510000-as-bus-fares-rise-across-states/,Travel 12 Dec,before peak
 ABV,PHC,road,Chisco Transport,Evening coach,60000,60000,2026-12-25,news,Leadership,https://leadership.ng/yuletide-airfares-to-south-east-hit-n510000-as-bus-fares-rise-across-states/,Travel 18 to 24 Dec,festive
 ABV,PHC,road,GIGM,"Hiace, Jet or Sienna",62850,83550,2026-12-26,listing,Transita GIGM price list,https://transita.ng/blog/gigm-price-list-2026-every-route-and-fare,,festive
 ABV,PHC,road,5 operators,All classes,47500,83500,2027-01-01,listing,Transita schedule index (Abuja),https://transita.ng/bus/abuja,,current listing
+ABV,PHC,road,GUO Transport,"Hiace Ultra, 12 seats",75500,75500,2027-01-01,operator,GUO Transport booking search,https://www.guotransport.com/booking,Travel 6 Jan,festive
+ABV,PHC,road,GUO Transport,"Hiace Ultra, 12 seats",54500,54500,2027-01-01,operator,GUO Transport booking search,https://www.guotransport.com/booking,Travel 20 Jan,current listing
 ABV,QOW,road,GIGM,,74750,74750,2026-11-20,news,TheRadar (GIGM route-price page),https://theradar.ng/lifestyle/gigms-20-december-fares-from-lagos-run-naira16000-above-this-weekends-what-a-trip-home-costs,Travel 20 Dec,festive
 ABV,QOW,road,Peace Mass Transit,,35000,35000,2026-12-25,news,Leadership,https://leadership.ng/yuletide-airfares-to-south-east-hit-n510000-as-bus-fares-rise-across-states/,Price before the Christmas rise,before peak
 ABV,QOW,road,Peace Mass Transit,,50000,50000,2026-12-25,news,Leadership,https://leadership.ng/yuletide-airfares-to-south-east-hit-n510000-as-bus-fares-rise-across-states/,,festive
@@ -243,6 +261,10 @@ ABV,QOW,road,ABC Transport,Sprinter,73000,73000,2026-12-25,news,Leadership,https
 ABV,QOW,road,ABC Transport,Sprinter,93000,93000,2026-12-25,news,Leadership,https://leadership.ng/yuletide-airfares-to-south-east-hit-n510000-as-bus-fares-rise-across-states/,Travel 18 to 20 Dec,festive
 ABV,QOW,road,GIGM,"Hiace, Jet or Sienna",59350,80250,2026-12-26,listing,Transita GIGM price list,https://transita.ng/blog/gigm-price-list-2026-every-route-and-fare,,festive
 ABV,QOW,road,5 operators,All classes,47500,103000,2027-01-01,listing,Transita schedule index (Abuja),https://transita.ng/bus/abuja,,current listing
+ABV,QOW,road,GUO Transport,"Sienna, 7 seats",95000,95000,2027-01-01,operator,GUO Transport booking search,https://www.guotransport.com/booking,Travel 6 Jan,festive
+ABV,QOW,road,GUO Transport,"Hiace Ultra, 12 seats",75000,75000,2027-01-01,operator,GUO Transport booking search,https://www.guotransport.com/booking,Travel 6 Jan,festive
+ABV,QOW,road,GUO Transport,"Sienna, 7 seats",74000,74000,2027-01-01,operator,GUO Transport booking search,https://www.guotransport.com/booking,Travel 20 Jan,current listing
+ABV,QOW,road,GUO Transport,"Hiace Ultra, 12 seats",54000,54000,2027-01-01,operator,GUO Transport booking search,https://www.guotransport.com/booking,Travel 20 Jan,current listing
 ABV,QRW,road,GIGM,Hiace or Jet,59550,77050,2026-12-26,listing,Transita GIGM price list,https://transita.ng/blog/gigm-price-list-2026-every-route-and-fare,,festive
 ABV,QRW,road,GIGM,All classes,57050,73550,2027-01-01,listing,Transita schedule index (Abuja),https://transita.ng/bus/abuja,,current listing
 ABV,QUO,road,Private companies at Utako and Jabi,With AC,75700,75700,2026-12-24,news,The ICIR,https://www.icirnigeria.org/yuletide-high-bus-fares-unavailable-train-tickets-leave-abuja-travellers-with-tough-choices/,,festive
@@ -257,6 +279,10 @@ BNI,CBQ,road,2 operators,All classes,35000,44000,2026-12-28,listing,Transita sch
 BNI,ENU,road,3 operators,All classes,18000,27000,2026-12-28,listing,Transita schedule index (Benin City),https://transita.ng/bus/benin-city,,current listing
 BNI,LOS,road,GIGM,All classes,35250,38000,2026-12-26,listing,Transita GIGM price list,https://transita.ng/blog/gigm-price-list-2026-every-route-and-fare,,current listing
 BNI,LOS,road,4 operators,All classes,21000,43500,2026-12-28,listing,Transita schedule index (Benin City),https://transita.ng/bus/benin-city,,current listing
+BNI,LOS,road,GUO Transport,"Sienna, 7 seats",43500,43500,2027-01-01,operator,GUO Transport booking search,https://www.guotransport.com/booking,Travel 6 Jan,festive
+BNI,LOS,road,GUO Transport,"Hiace Ultra, 12 seats",28000,28000,2027-01-01,operator,GUO Transport booking search,https://www.guotransport.com/booking,Travel 6 Jan,festive
+BNI,LOS,road,GUO Transport,"Sienna, 7 seats",43500,43500,2027-01-01,operator,GUO Transport booking search,https://www.guotransport.com/booking,Travel 20 Jan,current listing
+BNI,LOS,road,GUO Transport,"Hiace Ultra, 12 seats",28000,28000,2027-01-01,operator,GUO Transport booking search,https://www.guotransport.com/booking,Travel 20 Jan,current listing
 BNI,ONI,road,3 operators,All classes,9000,15000,2026-12-28,listing,Transita schedule index (Benin City),https://transita.ng/bus/benin-city,,current listing
 BNI,PHC,road,2 operators,All classes,25000,28000,2026-12-28,listing,Transita schedule index (Benin City),https://transita.ng/bus/benin-city,,current listing
 BNI,QOW,road,2 operators,All classes,21000,23000,2026-12-28,listing,Transita schedule index (Benin City),https://transita.ng/bus/benin-city,,current listing
@@ -272,14 +298,20 @@ ENU,CBQ,road,2 operators,All classes,16500,27000,2027-01-01,listing,Transita sch
 ENU,IBA,road,Peace Mass Transit,,30500,30500,2027-01-01,listing,Transita schedule index (Enugu),https://transita.ng/bus/enugu,,current listing
 ENU,LOS,road,GIGM,Hiace or Jet,42250,53000,2026-12-26,listing,Transita GIGM price list,https://transita.ng/blog/gigm-price-list-2026-every-route-and-fare,,current listing
 ENU,LOS,road,6 operators,All classes,29500,91000,2027-01-01,listing,Transita schedule index (Enugu),https://transita.ng/bus/enugu,,current listing
+ENU,LOS,road,GUO Transport,"Sienna, 7 seats",101000,101000,2027-01-01,operator,GUO Transport booking search,https://www.guotransport.com/booking,Travel 6 Jan,festive
+ENU,LOS,road,GUO Transport,"Hiace, 15 seats",81000,81000,2027-01-01,operator,GUO Transport booking search,https://www.guotransport.com/booking,Travel 6 Jan,festive
+ENU,LOS,road,GUO Transport,"Smart Coach, 33 seats",75000,75000,2027-01-01,operator,GUO Transport booking search,https://www.guotransport.com/booking,Travel 6 Jan,festive
+ENU,LOS,road,GUO Transport,"Sienna, 7 seats",66000,66000,2027-01-01,operator,GUO Transport booking search,https://www.guotransport.com/booking,Travel 20 Jan,current listing
+ENU,LOS,road,GUO Transport,"Smart Coach, 33 seats",40000,40000,2027-01-01,operator,GUO Transport booking search,https://www.guotransport.com/booking,Travel 20 Jan,current listing
+ENU,LOS,road,GUO Transport,"Hiace, 15 seats",46000,46000,2027-01-01,operator,GUO Transport booking search,https://www.guotransport.com/booking,Travel 20 Jan,current listing
 ENU,ONI,road,Peace Mass Transit,All classes,5800,8000,2027-01-01,listing,Transita schedule index (Enugu),https://transita.ng/bus/enugu,,current listing
 ENU,PHC,road,2 operators,All classes,11500,26000,2027-01-01,listing,Transita schedule index (Enugu),https://transita.ng/bus/enugu,,current listing
 ENU,QOW,road,2 operators,All classes,7800,12500,2027-01-01,listing,Transita schedule index (Enugu),https://transita.ng/bus/enugu,,current listing
 ENU,QUO,road,Peace Mass Transit,,10500,10500,2027-01-01,listing,Transita schedule index (Enugu),https://transita.ng/bus/enugu,,current listing
 KAD,ABV,road,GIGM,Hiace X,52750,52750,2026-12-26,listing,Transita GIGM price list,https://transita.ng/blog/gigm-price-list-2026-every-route-and-fare,"Far above the 8,000 to 18,000 reported for Abuja to Kaduna",current listing
 KAD,LOS,road,GIGM,Hiace X,55750,55750,2026-12-26,listing,Transita GIGM price list,https://transita.ng/blog/gigm-price-list-2026-every-route-and-fare,,current listing
-KAN,LOS,road,Not named,,35000,35000,2026-12-26,news,Daily Trust,https://dailytrust.com/yuletide-fares-rise-as-travellers-flood-parks,"Price before the rise, one traveller's account",before peak
 KAN,LOS,road,Not named,,42000,42000,2026-12-26,news,Daily Trust,https://dailytrust.com/yuletide-fares-rise-as-travellers-flood-parks,One traveller's account,festive
+KAN,LOS,road,Not named,,35000,35000,2026-12-26,news,Daily Trust,https://dailytrust.com/yuletide-fares-rise-as-travellers-flood-parks,"Price before the rise, one traveller's account",before peak
 LOS,ABA,road,GIGM,Jet Mover,32500,32500,2026-11-20,news,TheRadar (GIGM route-price page),https://theradar.ng/lifestyle/gigms-20-december-fares-from-lagos-run-naira16000-above-this-weekends-what-a-trip-home-costs,Travel 21 Nov,before peak
 LOS,ABA,road,GIGM,Toyota Hiace,48000,48000,2026-11-20,news,TheRadar (GIGM route-price page),https://theradar.ng/lifestyle/gigms-20-december-fares-from-lagos-run-naira16000-above-this-weekends-what-a-trip-home-costs,Travel 21 Nov,before peak
 LOS,ABA,road,GIGM,Jet Mover,48500,48500,2026-11-20,news,TheRadar (GIGM route-price page),https://theradar.ng/lifestyle/gigms-20-december-fares-from-lagos-run-naira16000-above-this-weekends-what-a-trip-home-costs,Travel 20 Dec,festive
@@ -307,6 +339,8 @@ LOS,ABV,road,GUO Transport,,79380,79380,2026-12-25,news,Leadership,https://leade
 LOS,ABV,road,Jibowu luxury buses,Luxury coach,45000,55000,2026-12-25,news,Leadership,https://leadership.ng/yuletide-airfares-to-south-east-hit-n510000-as-bus-fares-rise-across-states/,,festive
 LOS,ABV,road,GIGM,"Hiace, Jet or Sienna",73750,82050,2026-12-26,listing,Transita GIGM price list,https://transita.ng/blog/gigm-price-list-2026-every-route-and-fare,,festive
 LOS,ABV,road,5 operators,All classes,36000,86000,2027-01-01,listing,Transita schedule index (Lagos),https://transita.ng/bus/lagos,,current listing
+LOS,ABV,road,GUO Transport,"Hiace Ultra, 12 seats",56000,56000,2027-01-01,operator,GUO Transport booking search,https://www.guotransport.com/booking,Travel 20 Jan,current listing
+LOS,ABV,road,GUO Transport,"Hiace Ultra, 12 seats",76000,76000,2027-01-01,operator,GUO Transport booking search,https://www.guotransport.com/booking,Travel 6 Jan,festive
 LOS,BNI,road,Not named,15/16-seater,30000,35000,2026-12-07,news,MSME Africa,https://msmeafricaonline.com/how-much-it-costs-to-travel-out-of-lagos-this-christmas-2026-bus-and-flight-fares-to-major-cities/,,before peak
 LOS,BNI,road,Not named,15/16-seater,52000,54000,2026-12-07,news,MSME Africa,https://msmeafricaonline.com/how-much-it-costs-to-travel-out-of-lagos-this-christmas-2026-bus-and-flight-fares-to-major-cities/,Christmas peak forecast,festive
 LOS,BNI,road,G. Agofure Motors,,35100,35100,2026-12-25,news,Legit.ng (motor park survey),https://www.legit.ng/business-economy/industry/1748631-christmas-travel-lagos-transport-operators-release-fares-onitsha-abuja-warri-cities/,,festive
@@ -316,6 +350,8 @@ LOS,BNI,road,"Ojota park, operator not named",Hiace or Sienna,22500,22500,2026-1
 LOS,BNI,road,"Jibowu park, operator not named",,25500,25500,2026-12-25,news,Leadership,https://leadership.ng/yuletide-airfares-to-south-east-hit-n510000-as-bus-fares-rise-across-states/,,festive
 LOS,BNI,road,GIGM,"Hiace, Jet or Benz",43250,70750,2026-12-26,listing,Transita GIGM price list,https://transita.ng/blog/gigm-price-list-2026-every-route-and-fare,,festive
 LOS,BNI,road,6 operators,All classes,19000,67250,2027-01-01,listing,Transita schedule index (Lagos),https://transita.ng/bus/lagos,,current listing
+LOS,BNI,road,GUO Transport,"Hiace Ultra, 12 seats",30000,30000,2027-01-01,operator,GUO Transport booking search,https://www.guotransport.com/booking,Travel 20 Jan,current listing
+LOS,BNI,road,GUO Transport,"Hiace Ultra, 12 seats",50000,50000,2027-01-01,operator,GUO Transport booking search,https://www.guotransport.com/booking,Travel 6 Jan,festive
 LOS,CBQ,road,Not named,15/16-seater,48000,66000,2026-12-07,news,MSME Africa,https://msmeafricaonline.com/how-much-it-costs-to-travel-out-of-lagos-this-christmas-2026-bus-and-flight-fares-to-major-cities/,Quoted for Uyo/Calabar,before peak
 LOS,CBQ,road,Not named,15/16-seater,70000,90000,2026-12-07,news,MSME Africa,https://msmeafricaonline.com/how-much-it-costs-to-travel-out-of-lagos-this-christmas-2026-bus-and-flight-fares-to-major-cities/,Christmas peak forecast,festive
 LOS,CBQ,road,3 operators,All classes,65000,84750,2027-01-01,listing,Transita schedule index (Lagos),https://transita.ng/bus/lagos,,current listing
@@ -329,6 +365,12 @@ LOS,ENU,road,Young Shall Grow Motors,,44500,44500,2026-12-21,news,The Guardian N
 LOS,ENU,road,Chisco Transport,,40000,47000,2026-12-21,news,The Guardian Nigeria,https://guardian.ng/news/travellers-groan-seek-relief-as-air-tickets-double-bus-fares-rise-150/,Range across vehicle types,before peak
 LOS,ENU,road,GIGM,Hiace,62750,73000,2026-12-26,listing,Transita GIGM price list,https://transita.ng/blog/gigm-price-list-2026-every-route-and-fare,,festive
 LOS,ENU,road,6 operators,All classes,31000,101000,2027-01-01,listing,Transita schedule index (Lagos),https://transita.ng/bus/lagos,,current listing
+LOS,ENU,road,GUO Transport,"Hiace Ultra, 12 seats",48000,48000,2027-01-01,operator,GUO Transport booking search,https://www.guotransport.com/booking,Travel 20 Jan,current listing
+LOS,ENU,road,GUO Transport,"Sienna, 7 seats",63000,63000,2027-01-01,operator,GUO Transport booking search,https://www.guotransport.com/booking,Travel 20 Jan,current listing
+LOS,ENU,road,GUO Transport,"Luxury, 51 seats",59000,59000,2027-01-01,operator,GUO Transport booking search,https://www.guotransport.com/booking,Travel 6 Jan,festive
+LOS,ENU,road,GUO Transport,"Sienna, 7 seats",91000,91000,2027-01-01,operator,GUO Transport booking search,https://www.guotransport.com/booking,Travel 6 Jan,festive
+LOS,ENU,road,GUO Transport,"Hiace Ultra, 12 seats",68000,68000,2027-01-01,operator,GUO Transport booking search,https://www.guotransport.com/booking,Travel 6 Jan,festive
+LOS,ENU,road,GUO Transport,"Luxury, 51 seats",39000,39000,2027-01-01,operator,GUO Transport booking search,https://www.guotransport.com/booking,Travel 20 Jan,current listing
 LOS,IBA,road,"Ojota park, operator not named",,9200,9200,2026-12-25,news,Leadership,https://leadership.ng/yuletide-airfares-to-south-east-hit-n510000-as-bus-fares-rise-across-states/,,festive
 LOS,IBA,road,"Ojota park, operator not named",,1500,2500,2026-12-25,news,Leadership,https://leadership.ng/yuletide-airfares-to-south-east-hit-n510000-as-bus-fares-rise-across-states/,As reported for January to 15 December; looks unusually low,before peak
 LOS,JOS,road,GIGM,,61750,61750,2026-11-20,news,TheRadar (GIGM route-price page),https://theradar.ng/lifestyle/gigms-20-december-fares-from-lagos-run-naira16000-above-this-weekends-what-a-trip-home-costs,Travel 21 Nov,before peak
@@ -355,6 +397,12 @@ LOS,ONI,road,Famous Motors,,30000,35000,2026-12-25,news,Legit.ng (motor park sur
 LOS,ONI,road,Famous Motors,,40000,40000,2026-12-25,news,Legit.ng (motor park survey),https://www.legit.ng/business-economy/industry/1748631-christmas-travel-lagos-transport-operators-release-fares-onitsha-abuja-warri-cities/,,festive
 LOS,ONI,road,Unlicensed roadside buses,,50000,70000,2026-12-25,news,Legit.ng (motor park survey),https://www.legit.ng/business-economy/industry/1748631-christmas-travel-lagos-transport-operators-release-fares-onitsha-abuja-warri-cities/,Informal operators,festive
 LOS,ONI,road,6 operators,All classes,28000,96000,2027-01-01,listing,Transita schedule index (Lagos),https://transita.ng/bus/lagos,,current listing
+LOS,ONI,road,GUO Transport,"Hiace Ultra, 12 seats",66000,66000,2027-01-01,operator,GUO Transport booking search,https://www.guotransport.com/booking,Travel 6 Jan,festive
+LOS,ONI,road,GUO Transport,"Sienna, 7 seats",86000,86000,2027-01-01,operator,GUO Transport booking search,https://www.guotransport.com/booking,Travel 6 Jan,festive
+LOS,ONI,road,GUO Transport,"Luxury, 51 seats",59000,59000,2027-01-01,operator,GUO Transport booking search,https://www.guotransport.com/booking,Travel 6 Jan,festive
+LOS,ONI,road,GUO Transport,"Hiace Ultra, 12 seats",46000,46000,2027-01-01,operator,GUO Transport booking search,https://www.guotransport.com/booking,Travel 20 Jan,current listing
+LOS,ONI,road,GUO Transport,"Luxury, 51 seats",39000,39000,2027-01-01,operator,GUO Transport booking search,https://www.guotransport.com/booking,Travel 20 Jan,current listing
+LOS,ONI,road,GUO Transport,"Sienna, 7 seats",58000,58000,2027-01-01,operator,GUO Transport booking search,https://www.guotransport.com/booking,Travel 20 Jan,current listing
 LOS,PHC,road,GIGM,Jet Mover,30000,30000,2026-11-20,news,TheRadar (GIGM route-price page),https://theradar.ng/lifestyle/gigms-20-december-fares-from-lagos-run-naira16000-above-this-weekends-what-a-trip-home-costs,Travel 21 Nov,before peak
 LOS,PHC,road,GIGM,Toyota Premium or Hiace,47000,47000,2026-11-20,news,TheRadar (GIGM route-price page),https://theradar.ng/lifestyle/gigms-20-december-fares-from-lagos-run-naira16000-above-this-weekends-what-a-trip-home-costs,Travel 21 Nov,before peak
 LOS,PHC,road,GIGM,Jet Mover,46000,46000,2026-11-20,news,TheRadar (GIGM route-price page),https://theradar.ng/lifestyle/gigms-20-december-fares-from-lagos-run-naira16000-above-this-weekends-what-a-trip-home-costs,Travel 20 Dec,festive
@@ -368,6 +416,8 @@ LOS,PHC,road,Iyare Motors,,50100,50100,2026-12-25,news,Legit.ng (motor park surv
 LOS,PHC,road,GIGM,,62000,62000,2026-12-25,news,Leadership,https://leadership.ng/yuletide-airfares-to-south-east-hit-n510000-as-bus-fares-rise-across-states/,Quoted as Lagos to Rivers,festive
 LOS,PHC,road,GIGM,"Hiace, Jet or Sienna",62000,76000,2026-12-26,listing,Transita GIGM price list,https://transita.ng/blog/gigm-price-list-2026-every-route-and-fare,,festive
 LOS,PHC,road,7 operators,All classes,31000,80000,2027-01-01,listing,Transita schedule index (Lagos),https://transita.ng/bus/lagos,,current listing
+LOS,PHC,road,GUO Transport,"Hiace Ultra, 12 seats",69000,69000,2027-01-01,operator,GUO Transport booking search,https://www.guotransport.com/booking,Travel 6 Jan,festive
+LOS,PHC,road,GUO Transport,"Hiace Ultra, 12 seats",49000,49000,2027-01-01,operator,GUO Transport booking search,https://www.guotransport.com/booking,Travel 20 Jan,current listing
 LOS,QOW,road,GIGM,Jet Mover,35750,35750,2026-11-20,news,TheRadar (GIGM route-price page),https://theradar.ng/lifestyle/gigms-20-december-fares-from-lagos-run-naira16000-above-this-weekends-what-a-trip-home-costs,Travel 21 Nov,before peak
 LOS,QOW,road,GIGM,Toyota Premium,48000,48000,2026-11-20,news,TheRadar (GIGM route-price page),https://theradar.ng/lifestyle/gigms-20-december-fares-from-lagos-run-naira16000-above-this-weekends-what-a-trip-home-costs,Travel 21 Nov,before peak
 LOS,QOW,road,GIGM,Jet Mover,51750,51750,2026-11-20,news,TheRadar (GIGM route-price page),https://theradar.ng/lifestyle/gigms-20-december-fares-from-lagos-run-naira16000-above-this-weekends-what-a-trip-home-costs,Travel 20 Dec,festive
@@ -379,6 +429,12 @@ LOS,QOW,road,Chisco Transport,,47000,63000,2026-12-21,news,The Guardian Nigeria,
 LOS,QOW,road,GIGM,,62000,62000,2026-12-25,news,Leadership,https://leadership.ng/yuletide-airfares-to-south-east-hit-n510000-as-bus-fares-rise-across-states/,Quoted as Lagos to Imo,festive
 LOS,QOW,road,GIGM,Hiace or Jet,61250,75000,2026-12-26,listing,Transita GIGM price list,https://transita.ng/blog/gigm-price-list-2026-every-route-and-fare,,festive
 LOS,QOW,road,7 operators,All classes,30000,101000,2027-01-01,listing,Transita schedule index (Lagos),https://transita.ng/bus/lagos,,current listing
+LOS,QOW,road,GUO Transport,"Luxury, 51 seats",59000,59000,2027-01-01,operator,GUO Transport booking search,https://www.guotransport.com/booking,Travel 6 Jan,festive
+LOS,QOW,road,GUO Transport,"Luxury, 51 seats",39000,39000,2027-01-01,operator,GUO Transport booking search,https://www.guotransport.com/booking,Travel 20 Jan,current listing
+LOS,QOW,road,GUO Transport,"Sienna, 7 seats",91000,91000,2027-01-01,operator,GUO Transport booking search,https://www.guotransport.com/booking,Travel 6 Jan,festive
+LOS,QOW,road,GUO Transport,"Hiace Ultra, 12 seats",68500,68500,2027-01-01,operator,GUO Transport booking search,https://www.guotransport.com/booking,Travel 6 Jan,festive
+LOS,QOW,road,GUO Transport,"Hiace Ultra, 12 seats",48500,48500,2027-01-01,operator,GUO Transport booking search,https://www.guotransport.com/booking,Travel 20 Jan,current listing
+LOS,QOW,road,GUO Transport,"Sienna, 7 seats",63000,63000,2027-01-01,operator,GUO Transport booking search,https://www.guotransport.com/booking,Travel 20 Jan,current listing
 LOS,QRW,road,G. Agofure Motors,,35100,35100,2026-12-25,news,Legit.ng (motor park survey),https://www.legit.ng/business-economy/industry/1748631-christmas-travel-lagos-transport-operators-release-fares-onitsha-abuja-warri-cities/,,festive
 LOS,QRW,road,Safe Trip Motors,,28000,28000,2026-12-25,news,Legit.ng (motor park survey),https://www.legit.ng/business-economy/industry/1748631-christmas-travel-lagos-transport-operators-release-fares-onitsha-abuja-warri-cities/,Price before the Christmas rise,before peak
 LOS,QRW,road,Safe Trip Motors,,30000,30000,2026-12-25,news,Legit.ng (motor park survey),https://www.legit.ng/business-economy/industry/1748631-christmas-travel-lagos-transport-operators-release-fares-onitsha-abuja-warri-cities/,,festive
@@ -394,6 +450,12 @@ ONI,BNI,road,2 operators,All classes,16500,19000,2026-12-26,listing,Transita sch
 ONI,ENU,road,Peace Mass Transit,All classes,6500,15000,2026-12-26,listing,Transita schedule index (Onitsha),https://transita.ng/bus/onitsha,,current listing
 ONI,IBA,road,Peace Mass Transit,,26000,26000,2026-12-26,listing,Transita schedule index (Onitsha),https://transita.ng/bus/onitsha,,current listing
 ONI,LOS,road,6 operators,All classes,26000,61000,2026-12-26,listing,Transita schedule index (Onitsha),https://transita.ng/bus/onitsha,,current listing
+ONI,LOS,road,GUO Transport,"Hiace, 15 seats",80000,80000,2027-01-01,operator,GUO Transport booking search,https://www.guotransport.com/booking,Travel 6 Jan,festive
+ONI,LOS,road,GUO Transport,"Luxury, 51 seats",75000,75000,2027-01-01,operator,GUO Transport booking search,https://www.guotransport.com/booking,Travel 6 Jan,festive
+ONI,LOS,road,GUO Transport,"Sienna, 7 seats",61000,61000,2027-01-01,operator,GUO Transport booking search,https://www.guotransport.com/booking,Travel 20 Jan,current listing
+ONI,LOS,road,GUO Transport,"Sienna, 7 seats",96000,96000,2027-01-01,operator,GUO Transport booking search,https://www.guotransport.com/booking,Travel 6 Jan,festive
+ONI,LOS,road,GUO Transport,"Hiace, 15 seats",45000,45000,2027-01-01,operator,GUO Transport booking search,https://www.guotransport.com/booking,Travel 20 Jan,current listing
+ONI,LOS,road,GUO Transport,"Luxury, 51 seats",40000,40000,2027-01-01,operator,GUO Transport booking search,https://www.guotransport.com/booking,Travel 20 Jan,current listing
 ONI,PHC,road,Peace Mass Transit,,10500,10500,2026-12-26,listing,Transita schedule index (Onitsha),https://transita.ng/bus/onitsha,,current listing
 ONI,QOW,road,Peace Mass Transit,,5500,5500,2026-12-26,listing,Transita schedule index (Onitsha),https://transita.ng/bus/onitsha,,current listing
 PHC,ABV,road,GIGM,Hiace or Jet,69350,69350,2026-12-26,listing,Transita GIGM price list,https://transita.ng/blog/gigm-price-list-2026-every-route-and-fare,,current listing
@@ -405,6 +467,10 @@ PHC,ENU,road,2 operators,All classes,18000,31500,2026-12-31,listing,Transita sch
 PHC,IBA,road,Peace Mass Transit,,35000,35000,2026-12-31,listing,Transita schedule index (Port Harcourt),https://transita.ng/bus/port-harcourt,,current listing
 PHC,LOS,road,GIGM,All classes,62650,63650,2026-12-26,listing,Transita GIGM price list,https://transita.ng/blog/gigm-price-list-2026-every-route-and-fare,,current listing
 PHC,LOS,road,7 operators,All classes,32000,73000,2026-12-31,listing,Transita schedule index (Port Harcourt),https://transita.ng/bus/port-harcourt,,current listing
+PHC,LOS,road,GUO Transport,"Smart Coach, 33 seats",40000,40000,2027-01-01,operator,GUO Transport booking search,https://www.guotransport.com/booking,Travel 20 Jan,current listing
+PHC,LOS,road,GUO Transport,"Hiace Ultra, 12 seats",47000,47000,2027-01-01,operator,GUO Transport booking search,https://www.guotransport.com/booking,Travel 20 Jan,current listing
+PHC,LOS,road,GUO Transport,"Smart Coach, 33 seats",75000,75000,2027-01-01,operator,GUO Transport booking search,https://www.guotransport.com/booking,Travel 6 Jan,festive
+PHC,LOS,road,GUO Transport,"Hiace Ultra, 12 seats",82000,82000,2027-01-01,operator,GUO Transport booking search,https://www.guotransport.com/booking,Travel 6 Jan,festive
 PHC,ONI,road,Peace Mass Transit,,12000,12000,2026-12-31,listing,Transita schedule index (Port Harcourt),https://transita.ng/bus/port-harcourt,,current listing
 PHC,QOW,road,ABC Transport,,12000,12000,2026-12-31,listing,Transita schedule index (Port Harcourt),https://transita.ng/bus/port-harcourt,,current listing
 PHC,QRW,road,Peace Mass Transit,,18000,18000,2026-12-31,listing,Transita schedule index (Port Harcourt),https://transita.ng/bus/port-harcourt,,current listing
@@ -419,6 +485,12 @@ QOW,ENU,road,2 operators,All classes,6000,14000,2026-12-31,listing,Transita sche
 QOW,IBA,road,Peace Mass Transit,,31000,31000,2026-12-31,listing,Transita schedule index (Owerri),https://transita.ng/bus/owerri,,current listing
 QOW,LOS,road,GIGM,All classes,43000,54650,2026-12-26,listing,Transita GIGM price list,https://transita.ng/blog/gigm-price-list-2026-every-route-and-fare,,current listing
 QOW,LOS,road,7 operators,All classes,31000,81000,2026-12-31,listing,Transita schedule index (Owerri),https://transita.ng/bus/owerri,,current listing
+QOW,LOS,road,GUO Transport,"Luxury, 51 seats",75000,75000,2027-01-01,operator,GUO Transport booking search,https://www.guotransport.com/booking,Travel 6 Jan,festive
+QOW,LOS,road,GUO Transport,"Sienna, 7 seats",101000,101000,2027-01-01,operator,GUO Transport booking search,https://www.guotransport.com/booking,Travel 6 Jan,festive
+QOW,LOS,road,GUO Transport,"Hiace, 15 seats",83000,83000,2027-01-01,operator,GUO Transport booking search,https://www.guotransport.com/booking,Travel 6 Jan,festive
+QOW,LOS,road,GUO Transport,"Luxury, 51 seats",40000,40000,2027-01-01,operator,GUO Transport booking search,https://www.guotransport.com/booking,Travel 20 Jan,current listing
+QOW,LOS,road,GUO Transport,"Sienna, 7 seats",66000,66000,2027-01-01,operator,GUO Transport booking search,https://www.guotransport.com/booking,Travel 20 Jan,current listing
+QOW,LOS,road,GUO Transport,"Hiace, 15 seats",48000,48000,2027-01-01,operator,GUO Transport booking search,https://www.guotransport.com/booking,Travel 20 Jan,current listing
 QOW,PHC,road,ABC Transport,,9500,9500,2026-12-31,listing,Transita schedule index (Owerri),https://transita.ng/bus/owerri,,current listing
 QOW,QRW,road,ABC Transport,,16000,16000,2026-12-31,listing,Transita schedule index (Owerri),https://transita.ng/bus/owerri,,current listing
 QOW,QUO,road,ABC Transport,,14050,14050,2026-12-31,listing,Transita schedule index (Owerri),https://transita.ng/bus/owerri,,current listing

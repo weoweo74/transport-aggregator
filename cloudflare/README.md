@@ -29,6 +29,9 @@ A range with blank low and high means the service is suspended, and `basis` says
 `low_until` and `low_after_ngn` describe a discount: after that date the site switches
 to the second price by itself. `season` is `festive` for Christmas-period prices.
 
+`festive_peaks.csv` holds holiday prices per route, and `notices.csv` a warning per mode
+with its last day. Until that day the site shows both beside the ordinary range.
+
 City codes are in `data/cities.csv`. The airport ground times there come from the
 original project for Lagos, Abuja and Port Harcourt. London uses its Heathrow figure.
 The other cities use the same 90 minutes as Abuja, which is an assumption.
