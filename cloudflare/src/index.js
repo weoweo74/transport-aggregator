@@ -1,7 +1,10 @@
+import { lagosDay, refresh, refreshSummary } from './refresh.js'
+
 // The API behind the website. Three read-only endpoints:
 //   GET /api/routes                    cities and every route that has a price
 //   GET /api/route?from=LOS&to=ABV     one route: ranges, evidence, traveller reports
-//   GET /api/updates                   what is going on: warnings, discounts, suspensions, reports
+//   GET /api/updates                   what is going on: warnings, discounts, suspensions, headlines, reports
+// The daily refresh in refresh.js runs on a timer and cannot be started from the web.
 const MODES = ['road', 'train', 'air']
 
 const json = (body, status = 200) => Response.json(body, {
@@ -23,26 +26,31 @@ export default {
       return json({ error: 'The price database did not answer. Try again in a minute.' }, 500)
     }
   },
+  async scheduled(_event, env) { await refresh(env.DB) },
 }
 
-const lagosToday = () => new Date(Date.now() + 3600e3).toISOString().slice(0, 10) // Nigeria is always UTC+1
+const lagosToday = () => lagosDay()
 
 async function listRoutes(db) {
-  const [cities, fares, notices] = await db.batch([
+  const [cities, fares, notices, status] = await db.batch([
     db.prepare('SELECT code, name, lat, lon, airport_ground_min FROM cities ORDER BY name'),
-    db.prepare('SELECT origin, destination, mode, low_ngn, low_until, low_after_ngn, duration_min, is_sample FROM fare_ranges ORDER BY origin, destination, low_ngn'),
+    db.prepare('SELECT origin, destination, mode, low_ngn, low_until, low_after_ngn, duration_min, is_sample FROM current_ranges ORDER BY origin, destination, low_ngn'),
     db.prepare('SELECT mode, until, text FROM notices'),
+    db.prepare('SELECT * FROM refresh_status'),
   ])
   const today = lagosToday()
-  return { cities: cities.results, notices: notices.results.filter((n) => today <= n.until), fares: fares.results.map(({ low_until, low_after_ngn, ...f }) => ({ ...f, low_ngn: low_until && today > low_until ? low_after_ngn : f.low_ngn })) }
+  return { refresh: refreshSummary(status.results), cities: cities.results, notices: notices.results.filter((n) => today <= n.until), fares: fares.results.map(({ low_until, low_after_ngn, ...f }) => ({ ...f, low_ngn: low_until && today > low_until ? low_after_ngn : f.low_ngn })) }
 }
 
 async function listUpdates(db) {
   const today = lagosToday()
-  const [notices, services, reports] = await db.batch([
+  const [notices, services, reports, news, status, byHand] = await db.batch([
     db.prepare('SELECT mode, until, text FROM notices WHERE until >= ?1').bind(today),
-    db.prepare('SELECT * FROM fare_ranges WHERE low_ngn IS NULL OR low_until >= ?1 ORDER BY origin, destination').bind(today),
+    db.prepare('SELECT * FROM current_ranges WHERE low_ngn IS NULL OR low_until >= ?1 ORDER BY origin, destination').bind(today),
     db.prepare('SELECT * FROM traveller_reports ORDER BY posted_on DESC, id LIMIT 40'),
+    db.prepare('SELECT published_on, source, url, title, mode, topic, origin, destination FROM news_items WHERE published_on >= ?1 ORDER BY published_on DESC, id DESC LIMIT 40').bind(lagosDay(-21)),
+    db.prepare('SELECT * FROM refresh_status'),
+    db.prepare("SELECT MAX(as_of) AS as_of FROM current_ranges WHERE mode <> 'road'"),
   ])
   // Both directions of a service usually change together, so each pair is listed once.
   const once = new Map()
@@ -56,6 +64,8 @@ async function listUpdates(db) {
     suspended: [...once.values()].filter((r) => r.low_ngn === null).map((r) => ({ ...service(r), text: r.basis })),
     discounts: [...once.values()].filter((r) => r.low_ngn !== null).map((r) => ({ ...service(r), low_ngn: r.low_ngn, until: r.low_until, then_ngn: r.low_after_ngn })),
     reports: reports.results,
+    news: news.results,
+    refresh: { ...refreshSummary(status.results), by_hand: byHand.results[0]?.as_of ?? null },
   }
 }
 
@@ -67,13 +77,13 @@ async function oneRoute(db, params) {
   const pair = '((origin = ?1 AND destination = ?2) OR (origin = ?2 AND destination = ?1))'
   const [cities, ranges, observations, reports, peaks, notices] = await db.batch([
     db.prepare('SELECT * FROM cities WHERE code IN (?1, ?2)').bind(from, to),
-    db.prepare(`SELECT * FROM fare_ranges WHERE ${pair}`).bind(from, to),
+    db.prepare(`SELECT * FROM current_ranges WHERE ${pair}`).bind(from, to),
     db.prepare(`SELECT * FROM fare_observations WHERE ${pair} ORDER BY observed_on DESC, id LIMIT 60`).bind(from, to),
     // Reports about this route first, then those about one of its cities, then general
     // ones. A report naming any other city is left out, as is a mode the route lacks.
     db.prepare(`SELECT * FROM traveller_reports
                 WHERE COALESCE(origin, ?1) IN (?1, ?2) AND COALESCE(destination, ?2) IN (?1, ?2)
-                  AND (mode IS NULL OR mode IN (SELECT mode FROM fare_ranges WHERE ${pair}))
+                  AND (mode IS NULL OR mode IN (SELECT mode FROM current_ranges WHERE ${pair}))
                 ORDER BY (origin IS NULL) + (destination IS NULL), posted_on DESC, id LIMIT 8`).bind(from, to),
     db.prepare('SELECT * FROM fare_peaks WHERE origin = ?1 AND destination = ?2').bind(from, to),
     db.prepare('SELECT * FROM notices'),

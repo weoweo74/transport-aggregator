@@ -103,7 +103,8 @@ function showExplore({ from }) {
         el('span', { class: 'row__main' }, el('span', { class: 'row__name' }, cityName(code)),
           el('span', { class: 'row__sub' }, off ? `${MODE[fare.mode].name} suspended` : `${MODE[fare.mode].name}${minutes ? `, about ${hours(minutes)}` : ''}`)),
         el('span', { class: 'row__price' }, off ? '' : 'from', el('b', {}, off ? 'Not running' : naira(fare.low_ngn)))))
-    })))
+    })),
+    data.refresh?.buses ? el('p', { class: 'soft' }, freshness(data.refresh.buses, 'GUO bus fares')) : null)
 
   const drawn = places.filter((p) => place(p.code)), home = place(from)
   map.show({
@@ -235,6 +236,13 @@ async function showRoute({ from, to }) {
 }
 
 // ---- What is going on ----
+// Says plainly when the data is old, rather than letting it pass for fresh.
+function freshness(r, what) {
+  if (!r) return null
+  const on = r.last_ok && day(new Date(Date.parse(r.last_ok) + 3600e3).toISOString().slice(0, 10))
+  if (!on) return `We could not check ${what} yet.`
+  return r.failed || r.late ? `Our latest check of ${what} did not work. The last good one was on ${on}.` : `We last checked ${what} on ${on}.`
+}
 function updateItems(u) {
   const pair = (r) => `${cityName(r.origin)} to ${cityName(r.destination)}`
   const item = (r, head, text, meta) => ({ cities: [r.origin, r.destination].filter(Boolean), icon: MODE[r.mode]?.icon ?? NEWS, head, text, meta })
@@ -243,6 +251,7 @@ function updateItems(u) {
     ...u.notices.map((n) => item(n, `${MODE[n.mode].name} fares`, n.text, null)),
     ...u.suspended.map((r) => item(r, `${pair(r)}: ${r.mode} suspended`, r.text, plain(`Last checked ${day(r.as_of)}.`))),
     ...u.discounts.map((r) => item(r, `${pair(r)}: ${r.mode} from ${naira(r.low_ngn)}`, `This discount ends on ${day(r.until)}. After that the lowest price is ${naira(r.then_ngn)}.`, plain(`Last checked ${day(r.as_of)}.`))),
+    ...(u.news ?? []).map((n) => item(n, n.title, null, el('span', { class: 'meta' }, `${day(n.published_on)}. `, link(n.url, n.source)))),
     ...u.reports.map((r) => item(r, `${r.origin && r.destination ? pair(r) : r.origin || r.destination ? cityName(r.origin ?? r.destination) : 'Nationwide'}: ${TOPIC[r.topic] ?? r.topic ?? 'news'}`, r.summary, reportMeta(r))),
   ]
 }
@@ -253,11 +262,13 @@ async function showUpdates() {
   document.title = 'Travel updates | NaijaFares'
   $('sample').hidden = true
   fill(heading('Travel updates'), el('p', { class: 'quiet' }, 'Loading updates…'))
-  let items, saved
+  let items, saved, checked
   try {
     const body = await getJson('/api/updates')
     items = updateItems(body)
     saved = body.saved
+    const r = body.refresh ?? {}
+    checked = [freshness(r.buses, 'GUO bus fares'), freshness(r.news, 'the news'), r.by_hand ? `Air and train fares are checked by hand, last on ${day(r.by_hand)}.` : null].filter(Boolean).join(' ')
   } catch (err) {
     if (mine === latest) showError(err.message, render)
     return
@@ -269,10 +280,12 @@ async function showUpdates() {
     const all = el('button', { type: 'button', class: 'outline' }, 'Show all cities')
     all.addEventListener('click', () => { filter(null); $('main').querySelector('h1').focus() })
     fill(heading(code ? `Travel updates for ${cityName(code)}` : 'Travel updates'),
-      el('p', { class: 'soft' }, `${saved ? 'You are offline, so these may be old. ' : ''}From fares we checked, news and traveller posts. These are not live.`),
+      el('p', { class: 'soft' }, `${saved ? 'You are offline, so these may be old. ' : ''}From fares we checked, news headlines and traveller posts. These are not live.`),
+      checked ? el('p', { class: 'soft' }, checked) : null,
       code ? all : null,
-      el('ul', { class: 'rows' }, ...shown.map((i) => el('li', {}, el('div', { class: 'update row' }, icon(i.icon), el('div', {}, el('strong', {}, i.head), i.text, i.meta))))),
-      shown.length ? null : el('p', {}, 'Nothing to report right now.'))
+      el('ul', { class: 'rows' }, ...shown.map((i) => el('li', {}, el('div', { class: 'update row' }, icon(i.icon), el('div', {}, el('strong', {}, i.head), i.text ?? '', i.meta))))),
+      shown.length ? null : el('p', {}, 'Nothing to report right now.'),
+      el('p', { class: 'soft' }, 'Headlines are the publishers’ own words. Some were found through ', link('https://www.gdeltproject.org/', 'the GDELT Project'), '.'))
     $('status').textContent = code ? `${shown.length} updates for ${cityName(code)}` : ''
     map.show({
       fit: codes.length > 1 ? codes.map(place) : NATION, lines: [], tabStops: true,
